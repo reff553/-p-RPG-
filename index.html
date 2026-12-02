@@ -288,50 +288,53 @@
             </div>
 
             <!-- 1画面ターン制バトルビュー -->
-            <div id="battle-arena-view" class="hidden w-full flex flex-col gap-3">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-stretch">
-                    <div class="lg:col-span-2 creator-card rounded-3xl p-4 flex flex-col items-center justify-center text-center">
-                        <div class="flex items-center justify-between w-full mb-2">
-                            <button onclick="exitBattleToStages()" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer">
-                                <i class="fa-solid fa-chevron-left mr-1"></i>撤退
-                            </button>
+            <div id="battle-arena-view" class="hidden w-full h-[calc(100vh-76px)] sm:h-[calc(100vh-84px)] max-h-[820px] flex flex-col justify-between gap-2 overflow-hidden">
+                <!-- 上段：敵キャラクター（イラスト大きく表示＋HP・ステータス） -->
+                <div class="creator-card rounded-3xl p-2.5 sm:p-3.5 flex flex-col justify-between shrink-0">
+                    <div class="flex items-center justify-between w-full mb-1.5">
+                        <button onclick="exitBattleToStages()" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] sm:text-xs font-bold text-slate-300 cursor-pointer">
+                            <i class="fa-solid fa-chevron-left mr-1"></i>撤退
+                        </button>
+                        <div class="flex items-center gap-2">
                             <span id="battle-stage-label" class="text-xs font-black text-miku">Stage 1</span>
-                            <span id="battle-turn-label" class="text-xs font-black text-amber-300">TURN 1</span>
+                            <span id="battle-phase-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-miku/20 text-miku">あなたのターン</span>
                         </div>
-                        <div id="enemy-units-container" class="w-full flex flex-wrap items-center justify-center gap-3 my-1"></div>
+                        <span id="battle-turn-label" class="text-xs font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">TURN 1</span>
                     </div>
-
-                    <!-- バトルログ（右上） -->
-                    <div class="bg-slate-950/85 border border-slate-800 rounded-3xl p-3 flex flex-col justify-between min-h-[150px] max-h-[210px]">
-                        <div class="text-[11px] font-black text-slate-400 mb-1.5 flex items-center gap-1.5">
-                            <i class="fa-solid fa-scroll text-miku"></i>
-                            <span>バトルログ</span>
-                        </div>
-                        <div id="battle-log-box" class="overflow-y-auto space-y-1 text-xs text-slate-200 flex-grow pr-1"></div>
-                    </div>
+                    <div id="enemy-units-container" class="w-full flex items-stretch justify-center gap-2 sm:gap-3"></div>
                 </div>
 
-                <!-- 中段：前衛カード2枚（タップで技ポップアップ） -->
-                <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-3">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-black text-miku flex items-center gap-1.5">
-                            <i class="fa-solid fa-sword"></i>
-                            <span>前衛（タップで技選択・ターン終了時MP+3回復）</span>
-                        </span>
-                        <span id="battle-phase-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-miku/20 text-miku">あなたのターン</span>
+                <!-- 中段：バトルログ（中央配置・ログ部分のみスクロール可能） -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl px-3 py-2 flex flex-col flex-1 min-h-[76px] overflow-hidden">
+                    <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-black text-slate-400 mb-1 shrink-0">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-scroll text-miku"></i><span>バトルログ</span></span>
+                        <span class="text-slate-500">ログ部分だけスクロール</span>
                     </div>
-                    <div id="battle-front-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    <div id="battle-log-box" class="overflow-y-auto space-y-1 text-[11px] sm:text-xs text-slate-200 flex-1 pr-1"></div>
                 </div>
 
-                <!-- 下段：後衛カード2枚（タップで前衛と交代・ターン終了時HP回復） -->
-                <div class="bg-slate-900/70 border border-slate-800/90 rounded-3xl p-3">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-black text-slate-300 flex items-center gap-1.5">
-                            <i class="fa-solid fa-heart-pulse text-emerald-400"></i>
-                            <span>後衛（タップで前衛と交代・ターン終了時HP回復）</span>
-                        </span>
+                <!-- 下段：前衛・後衛のキャラクター一覧（画面下部に固定） -->
+                <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-2.5 sm:p-3 flex flex-col gap-2 shrink-0 shadow-2xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-black text-miku flex items-center gap-1.5">
+                                <i class="fa-solid fa-sword"></i>
+                                <span>前衛（タップで技選択・ターン終了時MP+3回復）</span>
+                            </span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-miku/15 text-miku">タップで選択</span>
+                        </div>
+                        <div id="battle-front-grid" class="grid grid-cols-2 gap-2"></div>
                     </div>
-                    <div id="battle-back-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                    <div class="pt-1.5 border-t border-slate-800/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-black text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-heart-pulse text-emerald-400"></i>
+                                <span>後衛（タップで交代・ターン終了時HP回復）</span>
+                            </span>
+                        </div>
+                        <div id="battle-back-grid" class="grid grid-cols-2 gap-2"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -4407,71 +4410,36 @@
                         }
                     }
 
-                    normalizeFrontlineIfNeeded();
                     const front = getFrontlineUnits();
-                    if (front.length === 0) return;
+                    const pool = front.length > 0 ? front : getAliveParty();
+                    if (pool.length === 0) return;
 
-                    const isAoeAttack = front.length >= 2 && Math.random() < 0.35;
-                    const targets = isAoeAttack ? [...front] : [front[Math.floor(Math.random() * front.length)]];
-                    if (isAoeAttack) {
-                        pushBattleLog(`💥 ${en.name} の範囲攻撃！前衛全体に衝撃波が襲いかかる！`);
+                    const target = pool[Math.floor(Math.random() * pool.length)];
+                    const targetPassiveActive = (target.skillSealedTurns || 0) <= 0;
+                    const effectiveEvade = Math.min(90, target.spd + (en.accDown || 0));
+
+                    if (targetPassiveActive && target.passive && target.passive.type === 'dissociate_nullify' && Math.random() * 100 < (target.passive.chance || 10)) {
+                        playSfx('dodge');
+                        pushBattleLog(`🐙【${target.passive.name}】${target.creator.name}が乖離して攻撃を無効化！`);
+                    } else if (targetPassiveActive && target.passive && target.passive.type === 'clone_evade' && Math.random() * 100 < (target.passive.chance || 30)) {
+                        playSfx('dodge');
+                        pushBattleLog(`🚃【${target.passive.name}】${target.creator.name}は分身しており攻撃が当たらなかった！`);
+                    } else if (Math.random() * 100 < effectiveEvade) {
+                        playSfx('dodge');
+                        pushBattleLog(`${target.creator.name} が ${en.name} の攻撃を華麗に回避！（回避率 ${effectiveEvade}%）`);
+                    } else {
+                        const dmg = Math.max(1, Math.round(en.atk - (target.def + target.bonusDef)));
+                        target.hp = Math.max(0, target.hp - dmg);
+                        playSfx('hit');
+                        pushBattleLog(`${en.name} の攻撃！${target.creator.name} に${dmg}ダメージ！`);
+
+                        if (targetPassiveActive && target.passive && target.passive.type === 'counter_double' && Math.random() * 100 < (target.passive.chance || 20)) {
+                            const counterDmg = dmg * 2;
+                            en.hp = Math.max(0, en.hp - counterDmg);
+                            playSfx('skill');
+                            pushBattleLog(`⚡【${target.passive.name}】${target.creator.name}が相手に倍の${counterDmg}ダメージを返した！`);
+                        }
                     }
-
-                    targets.forEach(target => {
-                        if (!target || target.hp <= 0) return;
-                        const targetPassiveActive = (target.skillSealedTurns || 0) <= 0;
-                        const effectiveEvade = Math.min(90, target.spd + (en.accDown || 0));
-                        if (targetPassiveActive && target.passive && target.passive.type === 'dissociate_nullify' && Math.random() * 100 < (target.passive.chance || 10)) {
-                            playSfx('dodge');
-                            pushBattleLog(`🐙【${target.passive.name}】${target.creator.name}が乖離して ${en.name} の攻撃を無効化した！`);
-                        } else if (targetPassiveActive && target.passive && target.passive.type === 'clone_evade' && Math.random() * 100 < (target.passive.chance || 30)) {
-                            playSfx('dodge');
-                            pushBattleLog(`🚃【${target.passive.name}】${target.creator.name}は分身しているため ${en.name} の攻撃が当たらなかった！（30%回避）`);
-                        } else if (Math.random() * 100 < effectiveEvade) {
-                            playSfx('dodge');
-                            pushBattleLog(`${target.creator.name} は ${en.name} の攻撃を回避した！（回避率 ${effectiveEvade}%）`);
-                        } else {
-                            const rawAtk = isAoeAttack ? Math.round(en.atk * 0.78) : en.atk;
-                            const dmg = Math.max(1, Math.round(rawAtk - (target.def + target.bonusDef)));
-                            target.hp = Math.max(0, target.hp - dmg);
-                            playSfx('hit');
-                            pushBattleLog(`${en.name} の${isAoeAttack ? '範囲攻撃' : '攻撃'}！${target.creator.name} に${dmg}ダメージ`);
-                            if (targetPassiveActive && target.passive && target.passive.type === 'counter_double' && Math.random() * 100 < (target.passive.chance || 20)) {
-                                const counterDmg = dmg * 2;
-                                en.hp = Math.max(0, en.hp - counterDmg);
-                                playSfx('skill');
-                                pushBattleLog(`⚡【${target.passive.name}】私の右手に触れないで！${target.creator.name}が${en.name}に倍の${counterDmg}ダメージを返した！`);
-                            }
-                        }
-                    });
-
-                    let resolvedAny = true;
-                    while (resolvedAny) {
-                        resolvedAny = false;
-                        front.forEach(t => {
-                            if (t && t.hp <= 0) {
-                                if (applyEndureOrReviveUnit(t, pushBattleLog, battleState.party, battleState.enemies)) {
-                                    resolvedAny = true;
-                                }
-                            }
-                        });
-                    }
-                    front.forEach(t => {
-                        if (t && t.hp <= 0) {
-                            pushBattleLog(`${t.creator.name} は戦闘不能になった…`);
-                        }
-                    });
-
-                    battleState.party.forEach(mimicUnit => {
-                        if (mimicUnit && mimicUnit.hp > 0 && (mimicUnit.skillSealedTurns || 0) <= 0 && mimicUnit.passive && mimicUnit.passive.type === 'chameleon_mimic') {
-                            if (en.hp > 0 && Math.random() * 100 < (mimicUnit.passive.chance || 30)) {
-                                const mimicDmg = Math.max(1, Math.round(en.atk - Math.max(0, en.def - en.defDown)));
-                                en.hp = Math.max(0, en.hp - mimicDmg);
-                                playSfx('skill');
-                                pushBattleLog(`🦎【${mimicUnit.passive.name}】${mimicUnit.creator.name}が ${en.name} の攻撃を真似して${mimicDmg}ダメージを与えた！`);
-                            }
-                        }
-                    });
                 });
 
                 checkReactivePassives();
@@ -4487,59 +4455,189 @@
                 }
 
                 battleState.turn += 1;
-                applyTurnStartPassives();
                 battleState.busy = false;
+                applyTurnStartPassives();
                 renderBattleArena();
-            }, 550);
-        }
-
-        function applyJackpotCoinBonus(baseReward) {
-            const hasIyowaAlive = battleState && battleState.party.some(
-                u => u && u.hp > 0 && u.passive && u.passive.type === 'jackpot_coin' && (u.skillSealedTurns || 0) <= 0
-            );
-            if (hasIyowaAlive && Math.floor(Math.random() * 7) === 0) {
-                return { total: baseReward * 5, triggered: true };
-            }
-            return { total: baseReward, triggered: false };
+            }, 600);
         }
 
         function handleStageVictory() {
+            if (!battleState) return;
             const st = battleState.stageDef;
             const isFirst = !clearedStages.has(st.stage);
-            const baseReward = isFirst ? st.firstReward : st.repeatReward;
-            const jp = applyJackpotCoinBonus(baseReward);
-            const reward = jp.total;
+            let reward = isFirst ? st.firstReward : st.repeatReward;
+            let jackpot = false;
+
+            const hasIyowa = battleState.party.some(u => u && u.hp > 0 && u.passive && u.passive.type === 'jackpot_coin' && (u.skillSealedTurns || 0) <= 0);
+            if (hasIyowa && Math.floor(Math.random() * 7) === 0) {
+                reward *= 5;
+                jackpot = true;
+            }
+
             clearedStages.add(st.stage);
             coins += reward;
             saveCollection();
-            battleState.busy = true;
             playSfx('victory');
-            if (jp.triggered) {
-                pushBattleLog(`🎰【ジャックポット発動！】獲得コインが5倍になり、${reward}コインを獲得しました！`);
-                showToast(`🎰 ジャックポット発動！コイン5倍で+${reward}コイン獲得！`);
-            } else {
-                pushBattleLog(`🎉 勝利！${reward}コインを獲得しました！`);
-                showToast(`Stage ${st.stage} クリア！+${reward}コイン獲得！`);
-            }
+
+            pushBattleLog(jackpot
+                ? `🎰【ジャックポット】コイン5倍発動！Stage ${st.stage} クリアで+${reward}コイン獲得！`
+                : `🏆 Stage ${st.stage} クリア！報酬 +${reward} コインを獲得しました！`);
+            battleState.busy = false;
             renderBattleArena();
+
+            showToast(jackpot
+                ? `🎰 ジャックポット！+${reward}コイン獲得！`
+                : `Stage ${st.stage} クリア！+${reward}コイン獲得！`);
             setTimeout(() => {
                 exitBattleToStages();
             }, 1300);
         }
 
         function handleStageDefeat() {
+            if (!battleState) return;
             const st = battleState.stageDef;
             const reward = st.consolationReward;
             coins += reward;
             saveCollection();
-            battleState.busy = true;
             playSfx('defeat');
-            pushBattleLog(`全滅… 参加賞として${reward}コインを獲得しました。`);
+
+            pushBattleLog(`全滅してしまった… 参加賞 +${reward} コインを獲得しました。`);
+            battleState.busy = false;
             renderBattleArena();
-            showToast(`敗北… 参加賞+${reward}コイン獲得`);
+
+            showToast(`敗北… 参加賞 +${reward}コインを獲得`);
             setTimeout(() => {
                 exitBattleToStages();
             }, 1300);
+        }
+
+        function generateEnemyIllustration(enemyName, isBoss = false, sizeClass = "w-20 h-20 sm:w-24 sm:h-24") {
+            const raw = String(enemyName || "");
+            let bgGrad = "linear-gradient(135deg, #0f172a, #1e293b)";
+            let borderCls = isBoss
+                ? "border-2 border-amber-400/80 shadow-[0_0_20px_rgba(251,191,36,0.35)]"
+                : "border-2 border-miku/40 shadow-lg";
+            let svgContent = "";
+
+            if (raw.includes("ノイズスライム")) {
+                bgGrad = "linear-gradient(135deg, #083344, #0f172a)";
+                svgContent = `
+                    <circle cx="50" cy="52" r="38" fill="#2dd4bf" opacity="0.16"/>
+                    <path d="M22 66 C20 42 34 26 50 26 C66 26 80 42 78 66 C78 78 66 82 50 82 C34 82 22 78 22 66 Z" fill="#14b8a6" stroke="#5eead4" stroke-width="2.2"/>
+                    <path d="M28 56 Q40 46 52 56 T74 54" fill="none" stroke="#99f6e4" stroke-width="2" opacity="0.7"/>
+                    <rect x="26" y="42" width="14" height="3" fill="#f43f5e" opacity="0.8"/>
+                    <rect x="60" y="62" width="16" height="3" fill="#38bdf8" opacity="0.8"/>
+                    <ellipse cx="40" cy="54" rx="4" ry="5.5" fill="#09090b"/>
+                    <circle cx="39" cy="52" r="1.5" fill="#5eead4"/>
+                    <ellipse cx="60" cy="54" rx="4" ry="5.5" fill="#09090b"/>
+                    <circle cx="59" cy="52" r="1.5" fill="#5eead4"/>
+                    <path d="M44 66 L48 63 L52 66 L56 63" fill="none" stroke="#09090b" stroke-width="2.2" stroke-linecap="round"/>
+                `;
+            } else if (raw.includes("ビートゾンビ")) {
+                bgGrad = "linear-gradient(135deg, #1e1b4b, #0f172a)";
+                svgContent = `
+                    <circle cx="50" cy="50" r="38" fill="#a855f7" opacity="0.18"/>
+                    <path d="M28 84 L32 58 L68 58 L72 84 Z" fill="#312e81" stroke="#818cf8" stroke-width="1.8"/>
+                    <circle cx="50" cy="44" r="19" fill="#86efac" stroke="#166534" stroke-width="2"/>
+                    <path d="M28 42 C28 24 72 24 72 42" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+                    <rect x="24" y="38" width="7" height="14" rx="3" fill="#0284c7"/>
+                    <rect x="69" y="38" width="7" height="14" rx="3" fill="#0284c7"/>
+                    <circle cx="43" cy="44" r="3.5" fill="#fef08a"/>
+                    <circle cx="43" cy="44" r="1.5" fill="#dc2626"/>
+                    <circle cx="57" cy="44" r="3.5" fill="#fef08a"/>
+                    <circle cx="57" cy="44" r="1.5" fill="#dc2626"/>
+                    <path d="M42 54 L46 51 L50 54 L54 51 L58 54" fill="none" stroke="#14532d" stroke-width="2"/>
+                `;
+            } else if (raw.includes("マグマゴーレム")) {
+                bgGrad = "linear-gradient(135deg, #450a0a, #1c1917)";
+                svgContent = `
+                    <polygon points="24,84 18,46 36,24 64,24 82,46 76,84" fill="#292524" stroke="#f97316" stroke-width="2.5"/>
+                    <polygon points="36,34 64,34 68,54 32,54" fill="#1c1917" stroke="#ea580c" stroke-width="1.8"/>
+                    <path d="M28 64 L44 58 L50 74 L68 62" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+                    <polygon points="38,42 46,45 38,48" fill="#facc15"/>
+                    <polygon points="62,42 54,45 62,48" fill="#facc15"/>
+                    <circle cx="50" cy="68" r="7" fill="#ef4444" stroke="#fde047" stroke-width="1.8"/>
+                `;
+            } else if (raw.includes("ストーンゴーレム")) {
+                bgGrad = "linear-gradient(135deg, #1e293b, #0f172a)";
+                svgContent = `
+                    <polygon points="24,84 18,46 36,24 64,24 82,46 76,84" fill="#475569" stroke="#94a3b8" stroke-width="2.5"/>
+                    <polygon points="36,34 64,34 68,54 32,54" fill="#1e293b" stroke="#64748b" stroke-width="1.8"/>
+                    <path d="M30 64 L46 60 L54 74 L70 64" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                    <rect x="38" y="42" width="8" height="4" rx="1" fill="#38bdf8"/>
+                    <rect x="54" y="42" width="8" height="4" rx="1" fill="#38bdf8"/>
+                    <circle cx="50" cy="68" r="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.5"/>
+                `;
+            } else if (raw.includes("シャドウゴースト")) {
+                bgGrad = "linear-gradient(135deg, #2e1065, #09090b)";
+                svgContent = `
+                    <path d="M28 76 C24 44 34 22 50 22 C66 22 76 44 72 76 L64 68 L56 78 L50 68 L44 78 L36 68 Z" fill="#4c1d95" stroke="#c084fc" stroke-width="2.2"/>
+                    <ellipse cx="42" cy="44" rx="4.5" ry="6" fill="#f43f5e"/>
+                    <ellipse cx="58" cy="44" rx="4.5" ry="6" fill="#f43f5e"/>
+                    <path d="M42 56 Q50 64 58 56" fill="none" stroke="#e9d5ff" stroke-width="2.2" stroke-linecap="round"/>
+                `;
+            } else if (raw.includes("クロックナイト")) {
+                bgGrad = "linear-gradient(135deg, #172554, #0f172a)";
+                svgContent = `
+                    <circle cx="50" cy="50" r="34" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 4"/>
+                    <polygon points="34,26 50,14 66,26 70,56 50,74 30,56" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.2"/>
+                    <line x1="36" y1="42" x2="64" y2="42" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="50" y1="30" x2="50" y2="58" stroke="#fde047" stroke-width="2.5"/>
+                    <path d="M76 22 L76 78" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="69" y1="64" x2="83" y2="64" stroke="#facc15" stroke-width="3"/>
+                `;
+            } else if (raw.includes("カオスドラゴネット")) {
+                bgGrad = "linear-gradient(135deg, #4c0519, #1e1b4b)";
+                svgContent = `
+                    <polygon points="14,38 34,46 26,64" fill="#be123c" stroke="#fda4af" stroke-width="1.5"/>
+                    <polygon points="86,38 66,46 74,64" fill="#be123c" stroke="#fda4af" stroke-width="1.5"/>
+                    <path d="M32 76 L36 36 L50 24 L64 36 L68 76 Z" fill="#881337" stroke="#fb7185" stroke-width="2.2"/>
+                    <polygon points="36,30 28,16 42,26" fill="#fde047"/>
+                    <polygon points="64,30 72,16 58,26" fill="#fde047"/>
+                    <polygon points="39,44 46,47 39,50" fill="#fef08a"/>
+                    <polygon points="61,44 54,47 61,50" fill="#fef08a"/>
+                    <path d="M42 60 L46 65 L50 60 L54 65 L58 60" fill="none" stroke="#ffffff" stroke-width="2"/>
+                `;
+            } else if (raw.includes("グリッチファントム")) {
+                bgGrad = "linear-gradient(135deg, #064e3b, #09090b)";
+                svgContent = `
+                    <rect x="22" y="26" width="56" height="50" rx="12" fill="#022c22" stroke="#34d399" stroke-width="2" stroke-dasharray="10 3 4 3"/>
+                    <rect x="18" y="38" width="24" height="4" fill="#f43f5e"/>
+                    <rect x="58" y="54" width="24" height="4" fill="#38bdf8"/>
+                    <polygon points="36,44 46,48 36,52" fill="#34d399"/>
+                    <polygon points="64,44 54,48 64,52" fill="#34d399"/>
+                    <path d="M38 64 L44 60 L50 64 L56 60 L62 64" fill="none" stroke="#a7f3d0" stroke-width="2.2"/>
+                `;
+            } else if (raw.includes("魔王ディストーション")) {
+                bgGrad = "linear-gradient(135deg, #3b0764, #450a0a)";
+                svgContent = `
+                    <polygon points="22,30 14,10 36,22" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+                    <polygon points="78,30 86,10 64,22" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+                    <path d="M20 84 L28 34 L50 22 L72 34 L80 84 Z" fill="#18181b" stroke="#f43f5e" stroke-width="2.5"/>
+                    <polygon points="36,44 47,48 36,52" fill="#f43f5e"/>
+                    <polygon points="64,44 53,48 64,52" fill="#f43f5e"/>
+                    <circle cx="50" cy="34" r="4" fill="#39C5BB"/>
+                    <path d="M38 64 L44 59 L50 65 L56 59 L62 64" fill="none" stroke="#facc15" stroke-width="2.5"/>
+                `;
+            } else {
+                bgGrad = "linear-gradient(135deg, #164e63, #0f172a)";
+                svgContent = `
+                    <circle cx="50" cy="50" r="34" fill="#06b6d4" opacity="0.22"/>
+                    <polygon points="50,18 78,42 68,78 32,78 22,42" fill="#0e7490" stroke="#67e8f9" stroke-width="2.2"/>
+                    <circle cx="41" cy="48" r="4" fill="#fef08a"/>
+                    <circle cx="59" cy="48" r="4" fill="#fef08a"/>
+                    <path d="M42 62 Q50 68 58 62" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                `;
+            }
+
+            return `
+                <div class="${sizeClass} rounded-2xl flex items-center justify-center relative overflow-hidden shrink-0 ${borderCls}" style="background:${bgGrad};">
+                    <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
+                        ${svgContent}
+                    </svg>
+                    ${isBoss ? `<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black tracking-tighter shadow">BOSS</span>` : ''}
+                </div>
+            `;
         }
 
         function renderBattleArena() {
@@ -4549,9 +4647,15 @@
             document.getElementById('battle-phase-badge').textContent = battleState.busy ? '敵ターン / 処理中...' : 'あなたのターン';
 
             const enemyBox = document.getElementById('enemy-units-container');
+            const isMultiEnemy = battleState.enemies.length > 1;
             enemyBox.innerHTML = battleState.enemies.map(e => {
                 const pct = Math.max(0, Math.round((e.hp / e.maxHp) * 100));
                 const dead = e.hp <= 0;
+                const isBoss = e.name.includes('BOSS');
+                const illusSize = isBoss
+                    ? "w-24 h-24 sm:w-28 sm:h-28"
+                    : (isMultiEnemy ? "w-16 h-16 sm:w-20 sm:h-20" : "w-20 h-20 sm:w-24 sm:h-24");
+
                 const statusTags = [
                     e.burnTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 font-black">🔥火傷(${e.burnTurns})</span>` : '',
                     e.paralyzeTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 font-black">⚡麻痺(${e.paralyzeTurns})</span>` : '',
@@ -4564,63 +4668,65 @@
                 ].filter(Boolean).join('');
 
                 return `
-                    <div class="bg-slate-950/80 border ${dead ? 'border-slate-800 opacity-40' : 'border-rose-500/40'} rounded-2xl px-4 py-2.5 min-w-[160px] flex-1 max-w-[240px]">
-                        <div class="flex items-center justify-between text-xs font-black mb-1">
-                            <span class="text-white truncate">${e.name}</span>
-                            <span class="text-rose-300 ml-2 shrink-0">${e.hp}/${e.maxHp}</span>
-                        </div>
-                        ${statusTags ? `<div class="flex flex-wrap gap-1 mb-1">${statusTags}</div>` : ''}
-                        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width:${pct}%"></div>
-                        </div>
-                        <div class="text-[10px] text-slate-400 mt-1 flex justify-between">
-                            <span>ATK ${e.atk}</span>
-                            <span>DEF ${Math.max(0, e.def - e.defDown)}</span>
-                            <span>SPD ${e.spd}%</span>
+                    <div class="bg-slate-950/85 border ${dead ? 'border-slate-800 opacity-40' : (isBoss ? 'border-amber-400/60 shadow-lg shadow-amber-500/10' : 'border-rose-500/40')} rounded-2xl p-2 sm:p-2.5 flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0 ${isMultiEnemy ? 'max-w-[50%]' : 'max-w-md'}">
+                        ${generateEnemyIllustration(e.name, isBoss, illusSize)}
+                        <div class="min-w-0 flex-1 text-left">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-xs sm:text-sm font-black ${isBoss ? 'text-amber-300' : 'text-white'} truncate">${e.name}</span>
+                            </div>
+                            <div class="text-[11px] font-black text-rose-300 mt-0.5">HP ${e.hp} / ${e.maxHp}</div>
+                            <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden mt-1">
+                                <div class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width:${pct}%"></div>
+                            </div>
+                            <div class="text-[10px] text-slate-300 font-bold mt-1 flex flex-wrap gap-x-2.5">
+                                <span>ATK ${e.atk}</span>
+                                <span>DEF ${Math.max(0, e.def - e.defDown)}</span>
+                                <span>SPD ${e.spd}%</span>
+                            </div>
+                            ${statusTags ? `<div class="flex flex-wrap gap-1 mt-1">${statusTags}</div>` : ''}
                         </div>
                     </div>
                 `;
             }).join('');
 
             const logBox = document.getElementById('battle-log-box');
-            logBox.innerHTML = battleState.logs.map(l => `<p class="leading-snug border-b border-slate-900 pb-0.5">${l}</p>`).join('');
+            logBox.innerHTML = battleState.logs.map(l => `<p class="leading-snug border-b border-slate-900/90 pb-1">${l}</p>`).join('');
 
             const renderMemberCard = (u, idx) => {
-                if (!u) return `<div class="bg-slate-950/40 border border-dashed border-slate-800 rounded-2xl p-3 text-center text-xs text-slate-600">空き枠</div>`;
+                if (!u) return `<div class="bg-slate-950/40 border border-dashed border-slate-800 rounded-2xl p-2 text-center text-[11px] text-slate-600">空き枠</div>`;
                 const pct = Math.max(0, Math.round((u.hp / u.maxHp) * 100));
                 const mpPct = Math.max(0, Math.round((u.mp / u.maxMp) * 100));
                 const dead = u.hp <= 0;
                 const badges = [
-                    u.fireEnchanted ? '🔥火付与' : '',
-                    u.doomerActive ? '🌃幻覚2倍' : '',
-                    u.sinStacks > 0 ? `✝️罪×${u.sinStacks}` : '',
-                    u.doomCountdown > 0 ? `💀あと${u.doomCountdown}T` : '',
-                    u.paralyzeTurns > 0 ? '⚡麻痺' : '',
-                    u.stunTurns > 0 ? '🌀金縛り' : '',
-                    u.skillSealedTurns > 0 ? '🚫スキル無効' : '',
-                    u.debuffImmuneTurns > 0 ? `🛡️デバフ無効(${u.debuffImmuneTurns})` : '',
-                    (u.tempAtkMult || 1) > 1 ? '🔥ATK1.5倍' : ''
-                ].filter(Boolean).join(' ');
+                    u.fireEnchanted ? '🔥' : '',
+                    u.doomerActive ? '🌃' : '',
+                    u.sinStacks > 0 ? `✝️×${u.sinStacks}` : '',
+                    u.doomCountdown > 0 ? `💀${u.doomCountdown}T` : '',
+                    u.paralyzeTurns > 0 ? '⚡' : '',
+                    u.stunTurns > 0 ? '🌀' : '',
+                    u.skillSealedTurns > 0 ? '🚫' : '',
+                    u.debuffImmuneTurns > 0 ? `🛡️${u.debuffImmuneTurns}` : '',
+                    (u.tempAtkMult || 1) > 1 ? '🔥1.5x' : ''
+                ].filter(Boolean).join('');
 
                 return `
-                    <div onclick="${dead ? '' : `openSkillPopup(${idx})`}" class="bg-slate-950/80 border ${dead ? 'border-slate-800 opacity-40' : (u.acted ? 'border-slate-700' : 'border-miku/50 hover:border-miku cursor-pointer')} rounded-2xl p-2.5 flex items-center gap-3 transition">
-                        ${generateCreatorIllustration(u.creator, "w-12 h-12")}
+                    <div onclick="${dead ? '' : `openSkillPopup(${idx})`}" class="bg-slate-950/85 border ${dead ? 'border-slate-800 opacity-40' : (u.acted ? 'border-slate-700' : 'border-miku/50 hover:border-miku cursor-pointer active:scale-[0.98]')} rounded-2xl p-2 flex items-center gap-2 transition">
+                        ${generateCreatorIllustration(u.creator, "w-10 h-10 sm:w-11 sm:h-11")}
                         <div class="min-w-0 flex-grow">
                             <div class="flex items-center justify-between gap-1">
-                                <span class="text-xs sm:text-sm font-black text-white truncate">${u.creator.name} ${badges ? `<span class="text-[10px] text-amber-300">${badges}</span>` : ''}</span>
-                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${dead ? 'bg-slate-800 text-slate-500' : (u.acted ? 'bg-slate-800 text-slate-400' : 'bg-miku/20 text-miku')}">
+                                <span class="text-[11px] sm:text-xs font-black text-white truncate">${u.creator.name} ${badges ? `<span class="text-[9px] text-amber-300">${badges}</span>` : ''}</span>
+                                <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full shrink-0 ${dead ? 'bg-slate-800 text-slate-500' : (u.acted ? 'bg-slate-800 text-slate-400' : 'bg-miku/20 text-miku')}">
                                     ${dead ? '不能' : (u.acted ? '済' : '技選択')}
                                 </span>
                             </div>
-                            <div class="flex items-center justify-between text-[11px] font-bold mt-1">
+                            <div class="flex items-center justify-between text-[10px] font-bold mt-0.5">
                                 <span class="text-emerald-300">HP ${u.hp}/${u.maxHp}</span>
                                 <span class="text-indigo-300">MP ${u.mp}/${u.maxMp}</span>
-                                <span class="text-slate-400">Lv.${u.level}</span>
                             </div>
-                            <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-1">
+                            <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-0.5">
                                 <div class="h-full bg-gradient-to-r from-emerald-400 to-miku transition-all duration-300" style="width:${pct}%"></div>
                             </div>
-                            <div class="w-full h-1 bg-slate-900 rounded-full overflow-hidden mt-1">
+                            <div class="w-full h-1 bg-slate-900 rounded-full overflow-hidden mt-0.5">
                                 <div class="h-full bg-gradient-to-r from-indigo-400 to-sky-400 transition-all duration-300" style="width:${mpPct}%"></div>
                             </div>
                         </div>

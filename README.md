@@ -1,4 +1,3 @@
-# -p-RPG-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -188,7 +187,7 @@
                     運命のボカロPを引き当てよう！
                 </h2>
                 <p class="text-slate-400 text-sm sm:text-base mb-6 max-w-md leading-relaxed">
-                    レジェンドから注目のクリエイターまで全<span id="total-creators-text" class="text-white font-bold">57</span>組を収録。初回無料10連で仲間を集め、ストーリー編でコインを稼ごう！
+                    レジェンドから注目のクリエイターまで全<span id="total-creators-text" class="text-white font-bold">56</span>組を収録。初回無料10連で仲間を集め、ストーリー編でコインを稼ごう！
                 </p>
             </div>
 
@@ -228,7 +227,7 @@
             </div>
 
             <!-- 初回無料10連バナー -->
-            <div id="free-ten-banner" class="w-full max-w-md mt-4 hidden">
+            <div id="free-ten-banner" class="w-full max-w-md mt-4">
                 <button onclick="pullFreeTenGacha()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-miku text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-amber-400/25 flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
                     <i class="fa-solid fa-gift"></i>
                     <span>初回限定！無料10連ガチャを引く</span>
@@ -502,7 +501,7 @@
                 <div class="flex-grow">
                     <div class="flex justify-between text-xs font-bold mb-1.5">
                         <span class="text-slate-300">コンプリート率</span>
-                        <span id="collection-progress-text" class="text-miku">0 / 57 (0%)</span>
+                        <span id="collection-progress-text" class="text-miku">0 / 56 (0%)</span>
                     </div>
                     <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden">
                         <div id="collection-progress-bar" class="h-full bg-gradient-to-r from-miku to-pink-500 transition-all duration-500" style="width: 0%"></div>
@@ -680,15 +679,15 @@
             },
             {
                 id: "p_031",
-                name: "wotaku",
+                name: "Wotaku",
                 color: "#18181b",
                 accent: "#fde68a",
                 motif: "wotaku",
-                tag: "重厚でダークな世界観とドラマチックな展開",
-                youtube_query: "wotaku",
+                tag: "治安の悪さが特徴的",
+                youtube_query: "Wotaku",
                 niconico_query: "wotaku",
                 twitter_handle: "wotaku_aaa",
-                representative_songs: ["シャンティ", "ジェヘナ", "マフィア"]
+                representative_songs: ["シャンティ", "ジェヘナ", "snozo feat初音ミク"]
             },
             {
                 id: "p_032",
@@ -744,23 +743,11 @@
                 color: "#ea580c",
                 accent: "#fde047",
                 motif: "three",
-                tag: "軽快なカッティングギターと抜群のグルーヴ",
+                tag: "Aoooとしても活動",
                 youtube_query: "すりぃ",
                 niconico_query: "すりぃ",
                 twitter_handle: "iii0303_8",
-                representative_songs: ["テレキャスタービーボーイ", "ジャンキーナイトタウンオーケストラ", "エゴロック"]
-            },
-            {
-                id: "p_037",
-                name: "ぷす",
-                color: "#4f46e5",
-                accent: "#c084fc",
-                motif: "pusu",
-                tag: "切なさと疾走感が駆け抜けるギターサウンド",
-                youtube_query: "ぷす ボカロ",
-                niconico_query: "ぷす",
-                twitter_handle: "Pusu_kun",
-                representative_songs: ["アサガオの散る頃に", "ヘイセイカタクリズム", "君が暮らす街"]
+                representative_songs: ["テレキャスタービーボーイ", "エゴロック", "ラヴィ"]
             },
             {
                 id: "p_038",
@@ -780,11 +767,11 @@
                 color: "#b91c1c",
                 accent: "#fef08a",
                 motif: "tanita_collage",
-                tag: "文学的な歌詞とオルタナティブなロック魂",
+                tag: "キタニタツヤのボカロ名義",
                 youtube_query: "こんにちは谷田さん",
                 niconico_query: "こんにちは谷田さん",
                 twitter_handle: "hello_tanitasan",
-                representative_songs: ["悪魔の踊り方", "芥の部屋は錆色に沈む", "夢遊病者は此岸にて"]
+                representative_songs: ["悪魔の踊り", "夢遊病者は彼岸にて", "エメラルド"]
             },
             {
                 id: "p_040",
@@ -811,18 +798,6 @@
                 representative_songs: ["カトラリー", "quiet room", "lili."]
             },
             {
-                id: "p_042",
-                name: "椎名もた",
-                color: "#e11d48",
-                accent: "#fde047",
-                motif: "siinamota",
-                tag: "温かくも切ない、心に生き続ける名曲たち",
-                youtube_query: "椎名もた",
-                niconico_query: "椎名もた",
-                twitter_handle: "siinamota",
-                representative_songs: ["少女A", "ストロボラスト", "Q"]
-            },
-            {
                 id: "p_043",
                 name: "羽生まゐご",
                 color: "#9f1239",
@@ -840,11 +815,11 @@
                 color: "#059669",
                 accent: "#f43f5e",
                 motif: "tsumiki_face",
-                tag: "鋭いビートと予測不能な転調のポップ職人",
+                tag: "AoooやNOMELON NOLEMONとしても活動",
                 youtube_query: "ツミキ",
                 niconico_query: "ツミキ",
                 twitter_handle: "_23ki_",
-                representative_songs: ["フォニイ", "トウキョウ・シャンディ・ランデヴ", "アノニマスファンフアレ"]
+                representative_songs: ["フォニィ", "カルチャ", "リコレクションエンドロウル"]
             },
             {
                 id: "p_045",
@@ -852,11 +827,11 @@
                 color: "#581c87",
                 accent: "#f43f5e",
                 motif: "teniwoha",
-                tag: "言葉遊びの魔術師が紡ぐ怪しく美しい物語",
+                tag: "小説家としても活動",
                 youtube_query: "てにをは",
                 niconico_query: "てにをは",
                 twitter_handle: "edogawa_sampo",
-                representative_songs: ["ヴィラン", "ザムザ", "古書屋敷殺人事件"]
+                representative_songs: ["ヴィラン", "ザムザ", "オノマトペテン師"]
             },
             {
                 id: "p_046",
@@ -876,11 +851,11 @@
                 color: "#38bdf8",
                 accent: "#fbcfe8",
                 motif: "mimi_bunny_dress",
-                tag: "優しいピアノの旋律で心に寄り添う癒やし系",
+                tag: "ピアノサウンドを主体とし、繊細な歌詞が特徴",
                 youtube_query: "MIMI ボカロ",
                 niconico_query: "MIMI",
                 twitter_handle: "mimi_3mi",
-                representative_songs: ["マシュマリー", "くうになる", "ハナタバ"]
+                representative_songs: ["ハナタバ", "今はいいんだよ。", "くうになる"]
             },
             {
                 id: "p_048",
@@ -888,11 +863,11 @@
                 color: "#f472b6",
                 accent: "#38bdf8",
                 motif: "john_rose_fox",
-                tag: "スタイリッシュなビートと洒落た都会派ポップ",
+                tag: "シンガーソングライターのTOOBOEとしても活動",
                 youtube_query: "john ボカロ",
                 niconico_query: "john",
                 twitter_handle: "casablancalanca",
-                representative_songs: ["春嵐", "ヒガン", "インフェリオリティ"]
+                representative_songs: ["春嵐", "ヒガン", "宴"]
             },
             {
                 id: "p_001",
@@ -924,11 +899,11 @@
                 color: "#10b981",
                 accent: "#f59e0b",
                 motif: "hachi_eye",
-                tag: "圧倒的独創性と叙情的なサウンド",
+                tag: "米津玄師のボカロ名義",
                 youtube_query: "ハチ ボカロ",
                 niconico_query: "ハチ",
                 twitter_handle: "hachi_08",
-                representative_songs: ["砂の惑星", "マトリョシカ", "ドーナツホール"]
+                representative_songs: ["砂の惑星", "ドーナツホール", "マトリョシカ"]
             },
             {
                 id: "p_005",
@@ -945,9 +920,9 @@
             {
                 id: "p_006",
                 name: "ryo (supercell)",
-                color: "#38bdf8",
-                accent: "#f472b6",
-                motif: "melt",
+                color: "#ffffff",
+                accent: "#09090b",
+                motif: "ryo_handdrawn",
                 tag: "初音ミク文化を築き上げた金字塔",
                 youtube_query: "ryo supercell",
                 niconico_query: "ryo",
@@ -1044,11 +1019,11 @@
                 color: "#3b82f6",
                 accent: "#38bdf8",
                 motif: "nayutan_alien",
-                tag: "宇宙からやってきたキャッチーな侵略者",
+                tag: "地球を侵略しにきたボカロp",
                 youtube_query: "ナユタン星人",
                 niconico_query: "ナユタン星人",
                 twitter_handle: "NayutalieN",
-                representative_songs: ["エイリアンエイリアン", "惑星ループ", "ダンスロボットダンス"]
+                representative_songs: ["太陽系デスコ", "ダンスロボットダンス", "エイリアンエイリアン"]
             },
             {
                 id: "p_015",
@@ -1068,11 +1043,11 @@
                 color: "#e11d48",
                 accent: "#38bdf8",
                 motif: "satsuki_window",
-                tag: "圧倒的熱量と中毒性を誇る超新星",
+                tag: "ボカロ史上最高の再生回数を叩き出した伝説のボカロp",
                 youtube_query: "サツキ ボカロ",
                 niconico_query: "サツキ",
                 twitter_handle: "32ki_May",
-                representative_songs: ["メズマライザー", "オブソミート", "circus panic"]
+                representative_songs: ["メズマライザー", "オブソミート", "CIRCUS PANIC!!!"]
             },
             {
                 id: "p_017",
@@ -1116,11 +1091,11 @@
                 color: "#0ea5e9",
                 accent: "#fde047",
                 motif: "orangestar_girl",
-                tag: "夏空と青春を駆け抜ける爽快メロディ",
+                tag: "別名、蜜柑星P。登録者100万人越えの大物ボカロp",
                 youtube_query: "Orangestar",
                 niconico_query: "Orangestar",
                 twitter_handle: "MikanseiP",
-                representative_songs: ["アスノヨゾラ哨戒班", "DAYBREAK FRONTLINE", "快晴"]
+                representative_songs: ["アスノヨゾラ哨戒班", "DAYBREAK FRONTLINE", "Henceforth"]
             },
             {
                 id: "p_021",
@@ -1164,11 +1139,11 @@
                 color: "#7c3aed",
                 accent: "#f472b6",
                 motif: "shinkai_octo_glass",
-                tag: "常夜のメンバーの一人　ダークなボカロを作るタコ",
+                tag: "ダークなボカロを作るタコ、ゲーム制作もしている",
                 youtube_query: "深海オクト",
                 niconico_query: "深海オクト",
                 twitter_handle: "shinkai_octo",
-                representative_songs: ["カリカリヤ", "チョコレート・リリィ", "ビリー・ミリガン"]
+                representative_songs: ["カリカリヤ", "チョコレート・リリィ", "耽溺"]
             },
             {
                 id: "p_050",
@@ -1176,7 +1151,7 @@
                 color: "#2563eb",
                 accent: "#c084fc",
                 motif: "tokyo_manaka_dog",
-                tag: "都会の真夜中の雰囲気でアタックが遅れてくるシンセが特徴。",
+                tag: "ボカコレ上位連続でランクイン。今大注目のボカロp。",
                 youtube_query: "東京真中",
                 niconico_query: "東京真中",
                 twitter_handle: "tokyo_manaka",
@@ -1265,6 +1240,18 @@
                 niconico_query: "shimon",
                 twitter_handle: "shimon_97kids",
                 representative_songs: ["偽物人間40号", "虚無さん", "ノロ"]
+            },
+            {
+                id: "p_058",
+                name: "Azari",
+                color: "#4338ca",
+                accent: "#e11d48",
+                motif: "azari_waves",
+                tag: "タイトルが無い楽曲などミステリアスな雰囲気が特徴。謎に包まれているボカロp",
+                youtube_query: "Azari ボカロ",
+                niconico_query: "Azari",
+                twitter_handle: "xxxAzari",
+                representative_songs: ["Casino", "shadow shadow", "DNA"]
             }
         ];
 
@@ -1298,10 +1285,10 @@
             },
             p_024: {
                 hp: 175, atk: 50, def: 12, spd: 2,
-                passive: { name: "ヘヴィ・ディストーション", desc: "18%で1.5倍クリティカル", type: "crit", chance: 18, mult: 1.5 },
+                passive: { name: "うみなおし", desc: "全ステータス15%ダウンしHP半分の状態で蘇生する", type: "maretu_rebirth", downRatio: 0.15, hpRatio: 0.5 },
                 skills: [
-                    { name: "マインドブランド", type: "pierce", power: 52, pierce: 12, desc: "防御12無視の威力52重撃" },
-                    { name: "コインロッカーベイビー", type: "weaken_atk", power: 30, defDown: 6, desc: "威力30攻撃＆敵防御-6" }
+                    { name: "マインドブランド", type: "fixed_attack", fixedDamage: 55, desc: "「くたばれ雑魚め」55与える(単体)" },
+                    { name: "ぴんく", mpCost: 4, type: "weaken_all_stats_pct", pct: 0.10, desc: "「残念！罰点！あっかんべ！」相手の全ステータスを10％ダウン（必要MP:4）" }
                 ]
             },
             p_002: {
@@ -1380,16 +1367,112 @@
                 hp: 170, atk: 49, def: 14, spd: 4,
                 passive: { name: "重低音ブースト", desc: "15%で1.5倍クリティカル", type: "crit", chance: 15, mult: 1.5 },
                 skills: [
-                    { name: "劣等上等", type: "aoe", power: 46, desc: "敵全体に威力46の重低音" },
-                    { name: "CH4NGE", type: "buff_atk", value: 12, desc: "自身の攻撃力を+12上げる" }
+                    { name: "劣等上等", type: "fixed_attack", fixedDamage: 48, desc: "「ご立派警鐘」で48与える" },
+                    { name: "CH4NGE", mpCost: 1, consumeAllMp: true, type: "all_bet_boost", ratio: 0.80, desc: "「振り切り全BETだぜいイェイ⭐︎」によりMPを全て消費し自分のステータスが80%上がる" }
+                ]
+            },
+            p_008: {
+                hp: 156, atk: 44, def: 15, spd: 6,
+                passive: { name: "ラグトレイン", desc: "分身しているため相手の攻撃が30%の確率で当たらない", type: "clone_evade", chance: 30 },
+                skills: [
+                    { name: "電気予報", type: "fixed_paralyze", fixedDamage: 30, paralyzeTurns: 4, desc: "「でんげきがはしる！」により相手に30与え、相手を麻痺状態(25%で攻撃不可)にする" },
+                    { name: "レイニーブーツ", mpCost: 3, type: "weaken_atk_pct", pct: 0.10, desc: "「ジャンプ　ジャンプなんてできない」により相手の攻撃力−10％（必要MP:3）" }
                 ]
             },
             p_049: {
-                hp: 162, atk: 43, def: 18, spd: 5,
-                passive: { name: "深海の墨煙幕", desc: "ターン開始時20%で回避率+4%", type: "turn_spd", chance: 20, spdGain: 4 },
+                hp: 162, mp: 10, atk: 43, def: 18, spd: 5,
+                passive: { name: "ビリー・ミリガン", desc: "10％の確率で乖離して攻撃を無効化", type: "dissociate_nullify", chance: 10 },
                 skills: [
-                    { name: "カリカリヤ", type: "weaken_atk", power: 34, defDown: 5, desc: "威力34攻撃＆敵防御-5" },
-                    { name: "チョコレート・リリィ", type: "drain", power: 36, drainRatio: 0.35, desc: "威力36攻撃＆与ダメ35%回復" }
+                    { name: "カリカリヤ", type: "aoe_fixed", fixedDamage: 30, desc: "「全部狩り狩りだ」30与える(範囲攻撃)" },
+                    { name: "灰色の天井と胡乱な友人", mpCost: 3, type: "aoe_fixed", fixedDamage: 55, desc: "「ここから出ていけ」55与える(範囲攻撃・必要MP:3)" }
+                ]
+            },
+            p_020: {
+                hp: 158, mp: 12, atk: 44, def: 15, spd: 6,
+                passive: { name: "回る空うさぎ", desc: "前衛にいるとき前衛のキャラを毎ターン5%ずつ回復", type: "front_regen_pct", pct: 0.05 },
+                skills: [
+                    { name: "時ノ雨、最終戦争", type: "aoe_fixed", fixedDamage: 42, desc: "「今日で世界は終わります」42ダメージ範囲攻撃" },
+                    { name: "アスノヨゾラ哨戒班", mpCost: 7, type: "buff_party_all_stats_pct", ratio: 0.10, desc: "「世界は本当に綺麗だった」前衛後衛全ステータス10%アップ（必要MP:7）" }
+                ]
+            },
+            p_047: {
+                hp: 150, mp: 12, atk: 36, def: 18, spd: 7,
+                passive: { name: "ハナタバ", desc: "前衛にいるとき毎ターン味方全員3ずつ回復", type: "front_party_heal_flat", heal: 3 },
+                skills: [
+                    { name: "Science", type: "restore_ally_mp", mpGain: 3, desc: "「存在証明見つけたい」味方を選んでMPを3回復させる" },
+                    { name: "愛するように", mpCost: 1, type: "heal_pct", healRatio: 0.15, desc: "「心のどっかに絆創膏」自身のHPの15%回復（必要MP:1）" }
+                ]
+            },
+            p_048: {
+                hp: 158, mp: 10, atk: 46, def: 15, spd: 6,
+                passive: { name: "サヨナラ天国または地獄", desc: "毎ターン2分の1の確率で全ステータス50%アップ、または50%ダウン", type: "coinflip_all_stats", ratio: 0.50 },
+                skills: [
+                    { name: "宴", type: "fixed_attack", fixedDamage: 78, desc: "「灰になる怒りをどうぞ」相手に単体で78与える" },
+                    { name: "春嵐", mpCost: 3, type: "heal_pct", healRatio: 0.40, desc: "揺れるサイダーを飲んで自身のHPの40%回復（必要MP:3）" }
+                ]
+            },
+            p_044: {
+                hp: 154, mp: 12, atk: 46, def: 15, spd: 7,
+                passive: { name: "フォニィ", desc: "10%の確率で造花の虚像で相手の攻撃を嘘にする(無効化)", type: "dissociate_nullify", chance: 10 },
+                skills: [
+                    { name: "アングレイデイズ", type: "fixed_attack", fixedDamage: 30, desc: "種も仕掛けも無い愛で、相手の防御力を無視して30与える(単体)" },
+                    { name: "カルチャ", mpCost: 6, type: "weaken_atk_pct", pct: 0.25, desc: "「我楽多と化する警告」で相手の攻撃力を25%ダウン（必要MP:6）" }
+                ]
+            },
+            p_039: {
+                hp: 162, mp: 10, atk: 45, def: 15, spd: 6,
+                passive: { name: "夢遊病者は此岸にて", desc: "同じ過ちを犯し続け、HPが5%減るが毎ターン攻撃力が5%上がる", type: "sleepwalker_trade", hpLossPct: 0.05, atkGainPct: 0.05 },
+                skills: [
+                    { name: "悪魔の踊り方", type: "aoe_fixed", fixedDamage: 38, desc: "「捨てちまえそんな命ならば」で38与える(範囲攻撃)" },
+                    { name: "初夏、殺意は街を浸す病のように", mpCost: 3, type: "single_dot_pct", pct: 0.05, turns: 4, label: "夏に毒されて", desc: "夏に毒されて、相手のHPが5%ずつ下がる（必要MP:3）" }
+                ]
+            },
+            p_014: {
+                hp: 156, mp: 10, atk: 45, def: 15, spd: 6,
+                passive: { name: "彗星ハネムーン", desc: "キラキラ光る流星群で、毎ターン5%ずつ攻撃力が上がる", type: "turn_atk_pct", pct: 0.05 },
+                skills: [
+                    { name: "エイリアンエイリアン", type: "aoe_fixed", fixedDamage: 48, desc: "「降り注ぐ無数の隕石」で48与える(範囲攻撃)" },
+                    { name: "ロケットサイダー", mpCost: 2, type: "heal_front_flat", heal: 30, desc: "「サイダーがいいな」で前衛30回復（必要MP:2）" }
+                ]
+            },
+            p_050: {
+                hp: 164, mp: 10, atk: 45, def: 16, spd: 6,
+                passive: { name: "ドゥーマー", desc: "HPが半分になると、夜の間に間に幻覚を見て全ステータス2倍になる。しかしHPが5%ずつ減っていく", type: "doomer_hallucination", mult: 2, drainPct: 0.05 },
+                skills: [
+                    { name: "ブレインロット", type: "decay_heal_pct", startRatio: 0.20, stepDown: 0.05, desc: "「糖なんて比じゃない」により、HPを20%回復するが、発動するほど回復量が5%ずつ減る" },
+                    { name: "フォーモ", mpCost: 4, type: "aoe_fixed", fixedDamage: 50, desc: "同調圧力で、50与える(範囲攻撃・必要MP:4)" }
+                ]
+            },
+            p_016: {
+                hp: 160, mp: 14, atk: 45, def: 16, spd: 6,
+                passive: { name: "オブソミート", desc: "暴飲暴食で、毎ターン10%ずつ自身を回復するがスピードが−1%ずつ下がる", type: "gluttony_regen_slow", healPct: 0.10, spdDown: 1 },
+                skills: [
+                    { name: "CIRCUS PANIC!!!", type: "buff_front_all_stats_pct", ratio: 0.15, desc: "ドタバタなサーカスで、前衛にいる味方全員、全ステータス15%アップ" },
+                    { name: "メズマライザー", mpCost: 10, type: "fixed_brainwash", fixedDamage: 40, turns: 3, ffChance: 50, desc: "単体に40与え、洗脳効果で相手は味方を50%の確率で攻撃するようになる 洗脳効果は3ターン続く（必要MP:10）" }
+                ]
+            },
+            p_004: {
+                hp: 166, mp: 12, atk: 48, def: 15, spd: 5,
+                passive: { name: "砂の惑星", desc: "前衛にいるとき、砂の惑星と化し、相手は3%ずつ体力が減る", type: "front_enemy_hp_drain_pct", pct: 0.03 },
+                skills: [
+                    { name: "結ンデ開イテ羅刹ト骸", type: "fixed_attack", fixedDamage: 60, desc: "結んで開いて相手に単体で60与える" },
+                    { name: "マトリョシカ", mpCost: 8, type: "rewind_front_hp", desc: "「世界は逆さに回りだす」前衛にいる味方全員の体力を1ターン前に戻す（必要MP:8）" }
+                ]
+            },
+            p_036: {
+                hp: 156, mp: 10, atk: 46, def: 15, spd: 7,
+                passive: { name: "カメレオン", desc: "毎ターン30％の確率で、相手の攻撃を真似する", type: "chameleon_mimic", chance: 30 },
+                skills: [
+                    { name: "エゴロック", type: "aoe_multi_fixed", damagePerHit: 10, hits: 3, desc: "乱れ打つ散乱銃により10×3与える(範囲攻撃)" },
+                    { name: "ジャンキーナイトオーケストラ", mpCost: 1, consumeAllMp: true, type: "all_bet_doom", ratio: 0.80, doomTurns: 5, desc: "MP全て消費：全ステータスが80%上がるが、5ターン後必ず死ぬ" }
+                ]
+            },
+            p_051: {
+                hp: 148, atk: 41, def: 14, spd: 5,
+                passive: { name: "お化けにあった日", desc: "死んだら、相手のHPを毎ターン3%ずつ削る", type: "on_death_dot_pct", pct: 0.03, turns: 99, label: "お化けにあった日" },
+                skills: [
+                    { name: "溺死して死ね", type: "multi_fixed", damagePerHit: 44, hits: 2, desc: "相手に44×2与える(単体攻撃)" },
+                    { name: "忘れ物センターにまたね", mpCost: 4, type: "aoe_fixed", fixedDamage: 68, desc: "光のないまま轢き殺して68与える(範囲攻撃・必要MP:4)" }
                 ]
             },
             p_054: {
@@ -1438,6 +1521,70 @@
                 skills: [
                     { name: "みなごろし", type: "fixed_attack", fixedDamage: 40, desc: "「これにて君と終わりでして」により40与える" },
                     { name: "ド屑", mpCost: 8, type: "fixed_stun", fixedDamage: 30, stunTurns: 2, desc: "「黙って私に従って」により30与え、相手は2ターン行動不能になる（必要MP:8）" }
+                ]
+            },
+            p_023: {
+                hp: 156, mp: 10, atk: 45, def: 15, spd: 6,
+                passive: { name: "ロウワー", desc: "味方が死ぬと1ターンのみ自身の攻撃力が1.5倍になる", type: "ally_death_atk_boost", mult: 1.5 },
+                skills: [
+                    { name: "フィクサー", type: "fixed_def_down", fixedDamage: 35, defDown: 1, desc: "「沈め 沈め」35与え、相手の防御力−1" },
+                    { name: "されど空転", mpCost: 5, type: "debuff_immune", turns: 8, desc: "「奪わせないぜベイビー」でデバフを8ターン無効化（必要MP:5）" }
+                ]
+            },
+            p_043: {
+                hp: 162, mp: 10, atk: 43, def: 17, spd: 5,
+                passive: { name: "阿吽のビーツ", desc: "「零になっちゃてざまぁないね」により自身のHPが0になると相手の防御力が−5になる", type: "on_death_def_down", defDown: 5 },
+                skills: [
+                    { name: "懺悔参り", type: "def_down_only", defDown: 3, desc: "「離さないで」相手の防御力を−3" },
+                    { name: "ぼくのかみさま", mpCost: 3, type: "buff_self_def", defGain: 3, desc: "「僕はまた会いに行く」自身の防御力を+3（必要MP:3）" }
+                ]
+            },
+            p_006: {
+                hp: 158, mp: 10, atk: 44, def: 15, spd: 6,
+                passive: { name: "ワールドイズマイン", desc: "「世界で1番お姫様」により毎ターン全ステータスが1%上がる", type: "turn_all_stats_pct", pct: 0.01 },
+                skills: [
+                    { name: "ブラック⭐︎ロックシューター", type: "fixed_attack", fixedDamage: 30, desc: "単体攻撃30与える" },
+                    { name: "メルト", mpCost: 4, type: "single_dot_pct", pct: 0.03, turns: 4, desc: "「溶けてしまいそう」相手を毎ターン3%ずつ下げる（必要MP:4）" }
+                ]
+            },
+            p_017: {
+                hp: 154, mp: 10, atk: 45, def: 15, spd: 6,
+                passive: { name: "プシ", desc: "「私の右手に触れないで」20%の確率で受けた攻撃を倍で返す", type: "counter_double", chance: 20 },
+                skills: [
+                    { name: "まにまに", type: "fixed_attack", fixedDamage: 30, desc: "弓で30与える(単体攻撃)" },
+                    { name: "匙ノ咒", mpCost: 5, type: "rewind_front_hp", desc: "「ナカッタコトニナッテシマウ」前衛のHPを1ターン前に戻す（必要MP:5）" }
+                ]
+            },
+            p_009: {
+                hp: 162, mp: 12, atk: 45, def: 16, spd: 6,
+                passive: { name: "アウターサイエンス", desc: "「次の次の次も嘲笑しよう」毎ターンHPが1%回復", type: "regen_pct", pct: 0.01 },
+                skills: [
+                    { name: "カゲロウデイズ", type: "fixed_attack", fixedDamage: 41, desc: "「君を轢きずって鳴き叫ぶ」41与える" },
+                    { name: "アディショナルメモリー", mpCost: 7, type: "buff_all_stats_pct", ratio: 0.15, desc: "「贅沢な走馬灯」全ステータス15%アップ（必要MP:7）" }
+                ]
+            },
+            p_031: {
+                hp: 160, mp: 12, atk: 47, def: 15, spd: 5,
+                passive: { name: "サクラメント", desc: "Errare humanum est→蓄積した罪(攻撃の回数分)攻撃力が5%上がる", type: "sin_stack_atk_pct", pct: 0.05 },
+                skills: [
+                    { name: "シャンティ", type: "fixed_attack", fixedDamage: 50, desc: "「こっちに付いてきな」→縦断で相手に50ダメージ(単体攻撃)" },
+                    { name: "アフタースクール", mpCost: 8, type: "aoe_fixed", fixedDamage: 90, desc: "「儀式は終わりにしよう」相手に90ダメージ(範囲攻撃・必要MP:8)" }
+                ]
+            },
+            p_058: {
+                hp: 158, mp: 12, atk: 47, def: 15, spd: 6,
+                passive: { name: "sell a friend", desc: "二人同時に倒さないと一度だけHPが1残る", type: "sell_a_friend_pair" },
+                skills: [
+                    { name: "Casino", type: "fixed_attack", fixedDamage: 78, desc: "楽園にBye Byeし、78ダメージ与える(単体)" },
+                    { name: "Shadow Shadow", mpCost: 5, type: "fixed_acc_down", fixedDamage: 80, accDown: 8, desc: "笑顔で絆したら迷わずkillし相手の命中率を8%下げ、80与える(単体・必要MP:5)" }
+                ]
+            },
+            p_045: {
+                hp: 156, mp: 12, atk: 46, def: 15, spd: 6,
+                passive: { name: "ヴィラン", desc: "HPが半分になったとき、後衛のどちらかの味方のHPと入れ替える", type: "villain_hp_swap" },
+                skills: [
+                    { name: "修羅薔薇", type: "fixed_attack", fixedDamage: 55, desc: "修羅場と化し、相手に55ダメージ" },
+                    { name: "オノマトペテン師", mpCost: 3, type: "buff_all_stats_pct", ratio: 0.20, desc: "オノマトペで全ステータスが20%アップ（必要MP:3）" }
                 ]
             }
         };
@@ -1506,10 +1653,11 @@
                 passive: base.passive,
                 skills: base.skills.map((sk, idx) => ({
                     ...sk,
-                    mpCost: idx === 1 ? (sk.mpCost !== undefined ? sk.mpCost : 5) : 0,
+                    mpCost: idx === 1 ? (sk.consumeAllMp ? 1 : (sk.mpCost !== undefined ? sk.mpCost : 4)) : 0,
                     power: sk.power ? Math.round(sk.power * (1 + (lv - 1) * 0.04)) : 0,
                     heal: sk.heal ? Math.round(sk.heal * growthMult) : 0,
                     fixedDamage: sk.fixedDamage ? Math.round(sk.fixedDamage * (1 + (lv - 1) * 0.03)) : 0,
+                    damagePerHit: sk.damagePerHit ? Math.round(sk.damagePerHit * (1 + (lv - 1) * 0.02)) : 0,
                     minDamage: sk.minDamage ? Math.round(sk.minDamage * (1 + (lv - 1) * 0.02)) : 0,
                     maxDamage: sk.maxDamage ? Math.round(sk.maxDamage * (1 + (lv - 1) * 0.02)) : 0,
                     recoilDamage: sk.recoilDamage ? Math.round(sk.recoilDamage * (1 + (lv - 1) * 0.02)) : 0
@@ -1724,7 +1872,7 @@
                         cardLevels = parsed.cardLevels || {};
                         deckIds = Array.isArray(parsed.deckIds) ? parsed.deckIds.filter(id => collectedIds.has(id)).slice(0, 4) : [];
                         coins = Number(parsed.coins) || 0;
-                        hasUsedFreeTen = Boolean(parsed.hasUsedFreeTen);
+                        hasUsedFreeTen = collectedIds.size > 0 ? Boolean(parsed.hasUsedFreeTen) : false;
                         clearedStages = new Set(parsed.clearedStages || []);
                     }
                 }
@@ -1787,7 +1935,8 @@
 
             const freeBanner = document.getElementById('free-ten-banner');
             if (freeBanner) {
-                if (!hasUsedFreeTen) {
+                if (!hasUsedFreeTen || collectedIds.size === 0) {
+                    hasUsedFreeTen = false;
                     freeBanner.classList.remove('hidden');
                 } else {
                     freeBanner.classList.add('hidden');
@@ -1842,8 +1991,26 @@
             let artwork = '';
 
             switch (creator.motif) {
+                case 'azari_waves':
+                    artwork = `
+                        <rect x="0" y="0" width="100" height="100" fill="#050508"/>
+                        <g transform="translate(45, 50)">
+                            <path d="M-36 0 A36 36 0 0 1 36 0 H14 A14 14 0 0 0 -14 0 Z" fill="#1e1b4b"/>
+                            <path d="M-32 0 A32 32 0 0 1 32 0" fill="none" stroke="#4338ca" stroke-width="3.2" stroke-dasharray="10 3 4 2"/>
+                            <path d="M-26 0 A26 26 0 0 1 26 0" fill="none" stroke="#be123c" stroke-width="2.6" stroke-dasharray="6 4 12 3"/>
+                            <path d="M-20 0 A20 20 0 0 1 20 0" fill="none" stroke="#3730a3" stroke-width="3" stroke-dasharray="14 3 5 2"/>
+                            <path d="M-15 0 A15 15 0 0 1 15 0" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 3 8 2"/>
+                        </g>
+                        <g transform="translate(55, 50)">
+                            <path d="M-36 0 A36 36 0 0 0 36 0 H14 A14 14 0 0 1 -14 0 Z" fill="#1e1b4b"/>
+                            <path d="M-32 0 A32 32 0 0 0 32 0" fill="none" stroke="#4338ca" stroke-width="3.2" stroke-dasharray="8 3 12 2"/>
+                            <path d="M-26 0 A26 26 0 0 0 26 0" fill="none" stroke="#be123c" stroke-width="2.6" stroke-dasharray="11 3 5 3"/>
+                            <path d="M-20 0 A20 20 0 0 0 20 0" fill="none" stroke="#3730a3" stroke-width="3" stroke-dasharray="6 2 14 3"/>
+                            <path d="M-15 0 A15 15 0 0 0 15 0" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="7 3 4 2"/>
+                        </g>
+                    `;
+                    break;
                 case 'abaraya_mask':
-                    // 紫背景・緑の細長い身体・頭にニコニコ笑顔の紙のお面（あばらや）
                     artwork = `
                         <rect x="0" y="0" width="100" height="100" fill="#4c3568"/>
                         <path d="M36 96 C34 72 34 46 38 34 C42 26 56 26 60 36 C64 50 64 74 62 96 Z" fill="#8fa33b" stroke="#1c1917" stroke-width="1.8"/>
@@ -1858,7 +2025,6 @@
                     `;
                     break;
                 case 'fujiwara_hagane':
-                    // 淡いミントグレー背景・横顔ショートヘアの少年と淡いピンクのリボン魚（藤原ハガネ）
                     artwork = `
                         <rect x="0" y="0" width="100" height="100" fill="#cbd8d8"/>
                         <path d="M22 24 C18 36 22 48 28 44 C26 34 26 28 22 24 Z" fill="#f5d0d6" stroke="#c09ca4" stroke-width="1"/>
@@ -1872,7 +2038,6 @@
                     `;
                     break;
                 case 'otonashi_afu':
-                    // ピンク背景・黒髪ツインリボンとウサギピン・白い小鳥を抱えた少女（音無あふ）
                     artwork = `
                         <rect x="0" y="0" width="100" height="100" fill="#f9a8c9"/>
                         <polygon points="34,12 52,10 46,24 30,22" fill="#27272a"/>
@@ -1893,7 +2058,6 @@
                     `;
                     break;
                 case 'shimon_dark':
-                    // オレンジ色の満月背景・モノクロの不敵な笑みの少年（¿?shimon）
                     artwork = `
                         <rect x="0" y="0" width="100" height="100" fill="#18181b"/>
                         <circle cx="50" cy="48" r="40" fill="#d97706"/>
@@ -2095,19 +2259,58 @@
                         <path d="M40 53 C38 56 44 56 43 59 C42 61 38 61 39 63" fill="none" stroke="#18181b" stroke-width="2.2" stroke-linecap="round"/>
                     `;
                     break;
-                case 'pusu':
-                    artwork = `
-                        <circle cx="50" cy="50" r="26" fill="${a}"/>
-                        <polygon points="50,24 55,44 74,38 58,50 72,66 50,56 28,66 42,50 26,38 45,44" fill="#ffffff"/>
-                        <circle cx="50" cy="50" r="6" fill="#fde047"/>
-                    `;
-                    break;
                 case 'kikuo':
                     artwork = `
-                        <circle cx="50" cy="50" r="30" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="14 6"/>
-                        <circle cx="50" cy="50" r="20" fill="none" stroke="${a}" stroke-width="3.5" stroke-dasharray="10 5"/>
-                        <circle cx="50" cy="50" r="10" fill="#ffffff"/>
-                        <circle cx="50" cy="50" r="4" fill="#0f172a"/>
+                        <!-- 淡い水色の背景 -->
+                        <rect x="0" y="0" width="100" height="100" fill="#b8d8e3"/>
+                        <!-- カラフルな短冊リボン風の髪（背面・左右） -->
+                        <path d="M46 12 C24 14 8 36 4 68 L14 72 C18 44 30 24 48 20 Z" fill="#2563eb"/>
+                        <path d="M48 12 C28 18 14 42 10 78 L20 80 C24 48 34 26 50 20 Z" fill="#fef08a"/>
+                        <path d="M50 12 C34 22 20 48 16 84 L26 84 C30 52 38 30 52 20 Z" fill="#ef4444"/>
+                        <path d="M52 12 C68 18 84 42 90 78 L80 80 C76 48 64 26 50 20 Z" fill="#2563eb"/>
+                        <path d="M50 12 C64 22 78 48 84 84 L74 84 C70 52 60 30 48 20 Z" fill="#fef08a"/>
+                        <path d="M54 12 C74 26 86 52 92 86 L84 88 C78 58 66 34 52 22 Z" fill="#ef4444"/>
+                        <path d="M42 14 C28 24 22 44 20 68 L28 68 C30 46 36 28 46 20 Z" fill="#94a3b8"/>
+                        <path d="M58 14 C70 24 76 44 78 68 L70 68 C68 46 62 28 54 20 Z" fill="#86efac"/>
+                        <!-- 赤い2本のツノ -->
+                        <path d="M32 32 C22 28 12 22 6 16 C14 16 24 18 34 24 Z" fill="#dc2626"/>
+                        <path d="M68 32 C78 28 88 22 94 16 C86 16 76 18 66 24 Z" fill="#dc2626"/>
+                        <path d="M80 22 C85 20 90 18 93 16 C89 16 84 17 79 19 Z" fill="#fef9c3"/>
+                        <!-- 紺色のコートと白縁取り -->
+                        <path d="M22 98 L30 62 L66 62 L74 98 Z" fill="#2e1065" stroke="#f8fafc" stroke-width="1.6"/>
+                        <path d="M34 62 L48 70 L62 62" fill="none" stroke="#fde047" stroke-width="1.8"/>
+                        <!-- トグルボタン -->
+                        <circle cx="43" cy="75" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1.3"/>
+                        <circle cx="53" cy="75" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1.3"/>
+                        <line x1="43" y1="75" x2="53" y2="75" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="43" cy="83" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1.3"/>
+                        <circle cx="53" cy="83" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1.3"/>
+                        <line x1="43" y1="83" x2="53" y2="83" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="43" cy="91" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1.3"/>
+                        <circle cx="53" cy="91" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1.3"/>
+                        <line x1="43" y1="91" x2="53" y2="91" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
+                        <!-- 両腕と手 -->
+                        <path d="M32 66 L22 54 L32 48 L40 62 Z" fill="#2e1065" stroke="#f8fafc" stroke-width="1.4"/>
+                        <circle cx="26" cy="50" r="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/>
+                        <path d="M64 62 L82 52 L86 62 L66 72 Z" fill="#2e1065" stroke="#f8fafc" stroke-width="1.4"/>
+                        <circle cx="87" cy="56" r="5" fill="#f8fafc"/>
+                        <!-- 輪郭と顔 -->
+                        <path d="M30 46 C30 30 70 30 70 46 C70 60 60 66 50 66 C40 66 30 60 30 46 Z" fill="#f8fafc"/>
+                        <!-- 前髪（カラフルな短冊＋黒髪） -->
+                        <path d="M30 42 L34 24 L42 38 L48 20 L54 38 L62 24 L68 42 L60 36 L50 40 L40 36 Z" fill="#1e293b"/>
+                        <polygon points="34,20 40,20 38,38 32,38" fill="#2563eb"/>
+                        <polygon points="44,18 50,18 48,36 42,36" fill="#fef08a"/>
+                        <polygon points="54,18 60,18 62,38 56,38" fill="#3b82f6"/>
+                        <!-- 大きな瞳とチーク -->
+                        <ellipse cx="40" cy="49" rx="4.5" ry="3.5" fill="#1e293b"/>
+                        <circle cx="40" cy="49" r="2" fill="#0d9488"/>
+                        <circle cx="39" cy="48" r="1" fill="#ffffff"/>
+                        <ellipse cx="62" cy="48" rx="4.5" ry="3.5" fill="#1e293b"/>
+                        <circle cx="62" cy="48" r="2" fill="#0d9488"/>
+                        <circle cx="61" cy="47" r="1" fill="#ffffff"/>
+                        <ellipse cx="37" cy="55" rx="3.5" ry="2.2" fill="#fda4af" opacity="0.75"/>
+                        <ellipse cx="64" cy="54" rx="3.5" ry="2.2" fill="#fda4af" opacity="0.75"/>
+                        <ellipse cx="51" cy="58" rx="1.8" ry="1.2" fill="#64748b"/>
                     `;
                     break;
                 case 'tanita_collage':
@@ -2246,23 +2449,24 @@
                 case 'crown':
                     artwork = `
                         <rect x="0" y="0" width="100" height="100" fill="#b91c1c"/>
-                        <path d="M44 14 C64 10 86 24 88 52 L88 94 L42 94 L46 56 Z" fill="#09090b"/>
-                        <path d="M46 42 C46 30 78 30 78 48 C78 68 68 78 58 78 C50 78 46 68 46 42 Z" fill="#f1f5f9"/>
-                        <ellipse cx="58" cy="48" rx="6.5" ry="4.5" fill="#ffffff" stroke="#09090b" stroke-width="1.5"/>
-                        <circle cx="58" cy="48" r="4" fill="#ef4444"/>
-                        <circle cx="58" cy="48" r="1.8" fill="#fef08a"/>
-                        <circle cx="26" cy="22" r="14" fill="#ca8a04" stroke="#713f12" stroke-width="1.5"/>
-                        <circle cx="26" cy="22" r="8" fill="#eab308"/>
-                        <circle cx="26" cy="22" r="3.5" fill="#fef08a"/>
-                        <line x1="46" y1="62" x2="46" y2="82" stroke="#eab308" stroke-width="2"/>
+                        <circle cx="50" cy="48" r="26" fill="#fef08a"/>
+                        <path d="M36 44 C36 34 64 34 64 44 C64 56 56 62 50 62 C44 62 36 56 36 44 Z" fill="#dc2626"/>
+                        <circle cx="44" cy="46" r="2.5" fill="#fef08a"/>
+                        <circle cx="56" cy="46" r="2.5" fill="#fef08a"/>
+                        <polygon points="36,30 43,20 50,28 57,20 64,30" fill="#facc15"/>
                     `;
                     break;
+                case 'ryo_handdrawn':
                 case 'melt':
                     artwork = `
-                        <path d="M50 78 C24 60 18 36 36 32 C44 30 48 36 50 40 C52 36 56 30 64 32 C82 36 76 60 50 78 Z" fill="#ffffff" opacity="0.9"/>
-                        <path d="M46 62 V36 L64 31 V56" stroke="${c}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="41" cy="62" r="6" fill="${c}"/>
-                        <circle cx="59" cy="56" r="6" fill="${c}"/>
+                        <rect x="0" y="0" width="100" height="100" fill="#ffffff"/>
+                        <path d="M23 44 L23 73 M23 53 C25 46 31 44 36 46" fill="none" stroke="#09090b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M43 46 L50 61 M58 46 L45 81" fill="none" stroke="#09090b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M72 47 C64 47 61 54 62 62 C63 69 70 72 77 69 C83 66 84 57 80 51 C78 48 75 47 72 47 Z" fill="none" stroke="#09090b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="67" cy="36" r="5" fill="#ffffff" stroke="#09090b" stroke-width="2.4"/>
+                        <circle cx="66" cy="36" r="1.4" fill="#09090b"/>
+                        <circle cx="79" cy="34" r="5" fill="#ffffff" stroke="#09090b" stroke-width="2.4"/>
+                        <polyline points="81,32 77,34 81,36" fill="none" stroke="#09090b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     `;
                     break;
                 case 'kyukurarin':
@@ -2741,7 +2945,7 @@
                                 <span class="text-miku font-bold">技1:</span> ${spec.skills[0].name}（${spec.skills[0].desc}）
                             </div>
                             <div class="text-slate-300">
-                                <span class="text-pink-400 font-bold">技2 [MP${spec.skills[1].mpCost}]:</span> ${spec.skills[1].name}（${spec.skills[1].desc}）
+                                <span class="text-pink-400 font-bold">技2 [${spec.skills[1].consumeAllMp ? 'MP全消費' : 'MP' + spec.skills[1].mpCost}]:</span> ${spec.skills[1].name}（${spec.skills[1].desc}）
                             </div>
                             <div class="text-amber-300/90">
                                 <span class="font-bold">固有:</span> ${spec.passive.name}（${spec.passive.desc}）
@@ -3081,6 +3285,7 @@
                     level: spec.level,
                     hp: spec.maxHp,
                     maxHp: spec.maxHp,
+                    prevTurnHp: spec.maxHp,
                     mp: spec.maxMp,
                     maxMp: spec.maxMp,
                     atk: spec.atk,
@@ -3092,9 +3297,17 @@
                     skills: spec.skills,
                     acted: false,
                     stunTurns: 0,
+                    paralyzeTurns: 0,
                     skillSealedTurns: 0,
+                    debuffImmuneTurns: 0,
+                    tempAtkMult: 1,
+                    tempAtkMultTurns: 0,
                     fireEnchanted: false,
                     allStatsBoosted: false,
+                    doomerActive: false,
+                    brainrotUses: 0,
+                    sinStacks: 0,
+                    doomCountdown: 0,
                     pinchHealedUsed: false,
                     revivedUsed: false,
                     endureUsed: false
@@ -3114,10 +3327,17 @@
                     def: Math.max(0, e.def),
                     defDown: 0,
                     spd: e.spd,
+                    accDown: 0,
                     burnTurns: 0,
                     decDotTurns: 0,
                     decDotPct: 0.03,
+                    meltDotTurns: 0,
+                    meltDotPct: 0.03,
+                    meltDotLabel: "メルト",
+                    brainwashTurns: 0,
+                    brainwashChance: 50,
                     stunTurns: 0,
+                    paralyzeTurns: 0,
                     skillSealedTurns: 0
                 })),
                 logs: [`Stage ${stageNum}「${stageDef.title}」開始！`],
@@ -3148,13 +3368,43 @@
             if (!battleState) return;
             battleState.party.forEach(u => {
                 if (u.hp <= 0) return;
+                u.prevTurnHp = u.hp;
+                if (u.debuffImmuneTurns > 0) {
+                    u.debuffImmuneTurns -= 1;
+                }
+                if (u.tempAtkMultTurns > 0) {
+                    u.tempAtkMultTurns -= 1;
+                    if (u.tempAtkMultTurns <= 0) {
+                        u.tempAtkMult = 1;
+                    }
+                }
                 if (u.skillSealedTurns > 0) {
                     u.skillSealedTurns -= 1;
                 }
                 if (u.stunTurns > 0) {
-                    u.acted = true;
-                    pushBattleLog(`⚡ ${u.creator.name} は行動不能状態！（残り${u.stunTurns}ターン）`);
-                    u.stunTurns -= 1;
+                    if (u.debuffImmuneTurns > 0) {
+                        u.stunTurns = 0;
+                        u.acted = false;
+                        pushBattleLog(`🛡️ ${u.creator.name} はデバフ無効化で行動不能を弾いた！`);
+                    } else {
+                        u.acted = true;
+                        pushBattleLog(`⚡ ${u.creator.name} は行動不能状態！（残り${u.stunTurns}ターン）`);
+                        u.stunTurns -= 1;
+                    }
+                } else if (u.paralyzeTurns > 0) {
+                    if (u.debuffImmuneTurns > 0) {
+                        u.paralyzeTurns = 0;
+                        u.acted = false;
+                        pushBattleLog(`🛡️ ${u.creator.name} はデバフ無効化で麻痺を弾いた！`);
+                    } else {
+                        u.paralyzeTurns -= 1;
+                        if (Math.random() < 0.25) {
+                            u.acted = true;
+                            pushBattleLog(`⚡ ${u.creator.name} は麻痺して体が動かず攻撃できない！（25%発動）`);
+                        } else {
+                            u.acted = false;
+                        }
+                    }
                 } else {
                     u.acted = false;
                 }
@@ -3164,12 +3414,101 @@
                         pushBattleLog(`【${u.passive.name}】${u.creator.name}の速度+${u.passive.spdGain}%！`);
                     }
                 }
+                if (u.passive && u.passive.type === 'coinflip_all_stats' && u.skillSealedTurns <= 0) {
+                    const ratio = u.passive.ratio || 0.50;
+                    if (Math.random() < 0.5) {
+                        const hpGain = Math.max(1, Math.round(u.maxHp * ratio));
+                        u.maxHp += hpGain;
+                        u.hp += hpGain;
+                        u.maxMp += Math.max(1, Math.round(u.maxMp * ratio));
+                        u.mp = Math.min(u.maxMp, u.mp + Math.max(1, Math.round(u.maxMp * ratio)));
+                        u.atk = Math.max(1, Math.round(u.atk * (1 + ratio)));
+                        u.def = Math.max(0, Math.round(u.def * (1 + ratio)));
+                        u.spd = Math.min(65, Math.max(0, Math.round(u.spd * (1 + ratio) + 1)));
+                        pushBattleLog(`🎲【${u.passive.name}】天国！${u.creator.name}の全ステータスが50%アップした！`);
+                    } else {
+                        const hpLoss = Math.max(1, Math.round(u.maxHp * ratio));
+                        u.maxHp = Math.max(1, u.maxHp - hpLoss);
+                        u.hp = Math.min(u.maxHp, Math.max(1, u.hp - hpLoss));
+                        u.maxMp = Math.max(1, Math.round(u.maxMp * (1 - ratio)));
+                        u.mp = Math.min(u.maxMp, u.mp);
+                        u.atk = Math.max(1, Math.round(u.atk * (1 - ratio)));
+                        u.def = Math.max(0, Math.round(u.def * (1 - ratio)));
+                        u.spd = Math.max(0, Math.round(u.spd * (1 - ratio)));
+                        pushBattleLog(`🎲【${u.passive.name}】地獄！${u.creator.name}の全ステータスが50%ダウンした！`);
+                    }
+                }
             });
         }
 
-        function applyEndureOrReviveUnit(unit, logFn) {
+        function triggerAllyDeathReactions(deadUnit, partyList, enemyList, logFn) {
+            if (!deadUnit) return;
+            const skillActive = (deadUnit.skillSealedTurns || 0) <= 0;
+            if (deadUnit.passive && deadUnit.passive.type === 'on_death_dot_pct' && skillActive) {
+                const pct = deadUnit.passive.pct || 0.03;
+                const turns = deadUnit.passive.turns || 99;
+                const dotLabel = deadUnit.passive.label || deadUnit.passive.name;
+                if (Array.isArray(enemyList)) {
+                    enemyList.forEach(en => {
+                        if (en && en.hp > 0) {
+                            en.meltDotTurns = Math.max(en.meltDotTurns || 0, turns);
+                            en.meltDotPct = pct;
+                            en.meltDotLabel = dotLabel;
+                        }
+                    });
+                }
+                if (logFn) {
+                    logFn(`👻【${deadUnit.passive.name}】${deadUnit.creator.name}が倒れ、相手のHPを毎ターン${Math.round(pct * 100)}%ずつ削る呪いを残した！`);
+                }
+            }
+            if (deadUnit.passive && deadUnit.passive.type === 'on_death_def_down' && skillActive) {
+                const down = deadUnit.passive.defDown || 5;
+                if (Array.isArray(enemyList)) {
+                    enemyList.forEach(en => {
+                        if (en && en.hp > 0) {
+                            if (en.defDown !== undefined) {
+                                en.defDown += down;
+                            } else if (en.bonusDef !== undefined) {
+                                en.bonusDef -= down;
+                            }
+                        }
+                    });
+                }
+                if (logFn) {
+                    logFn(`💀【${deadUnit.passive.name}】零になっちゃてざまぁないね！${deadUnit.creator.name}が倒れ、相手の防御力が−${down}になった！`);
+                }
+            }
+            if (Array.isArray(partyList)) {
+                partyList.forEach(ally => {
+                    if (!ally || ally.hp <= 0 || ally.uid === deadUnit.uid) return;
+                    if ((ally.skillSealedTurns || 0) > 0) return;
+                    if (ally.passive && ally.passive.type === 'ally_death_atk_boost') {
+                        ally.tempAtkMult = ally.passive.mult || 1.5;
+                        ally.tempAtkMultTurns = 1;
+                        if (logFn) {
+                            logFn(`🔥【${ally.passive.name}】味方が倒れた！${ally.creator.name}の攻撃力が1ターンのみ1.5倍になった！`);
+                        }
+                    }
+                });
+            }
+        }
+
+        function applyEndureOrReviveUnit(unit, logFn, partyList = null, enemyList = null) {
             if (!unit || unit.hp > 0) return false;
             const skillActive = (unit.skillSealedTurns || 0) <= 0;
+            if (unit.passive && unit.passive.type === 'sell_a_friend_pair' && !unit.endureUsed && skillActive) {
+                const pairList = Array.isArray(partyList) ? partyList.slice(0, 2) : [];
+                const partner = pairList.find(u => u && u.uid !== unit.uid);
+                if (partner && partner.hp > 0) {
+                    unit.endureUsed = true;
+                    unit.hp = 1;
+                    playSfx('heal');
+                    if (logFn) {
+                        logFn(`🃏【${unit.passive.name}】相方が倒れていないため ${unit.creator.name} のHPが一度だけ1残った！`);
+                    }
+                    return true;
+                }
+            }
             if (unit.passive && unit.passive.type === 'endure_once' && !unit.endureUsed && skillActive) {
                 unit.endureUsed = true;
                 unit.hp = 1;
@@ -3195,6 +3534,23 @@
                 }
                 return true;
             }
+            if (unit.passive && unit.passive.type === 'maretu_rebirth' && !unit.revivedUsed && skillActive) {
+                unit.revivedUsed = true;
+                const down = unit.passive.downRatio || 0.15;
+                unit.maxHp = Math.max(1, Math.round(unit.maxHp * (1 - down)));
+                unit.hp = Math.max(1, Math.round(unit.maxHp * (unit.passive.hpRatio || 0.5)));
+                unit.maxMp = Math.max(1, Math.round(unit.maxMp * (1 - down)));
+                unit.mp = Math.min(unit.maxMp, unit.mp);
+                unit.atk = Math.max(1, Math.round(unit.atk * (1 - down)));
+                unit.def = Math.max(0, Math.round(unit.def * (1 - down)));
+                unit.spd = Math.max(0, Math.round(unit.spd * (1 - down)));
+                playSfx('levelup');
+                if (logFn) {
+                    logFn(`🩸【${unit.passive.name}】${unit.creator.name}が全ステータス15%ダウンしHP半分の状態で蘇生した！`);
+                }
+                return true;
+            }
+            triggerAllyDeathReactions(unit, partyList, enemyList, logFn);
             return false;
         }
 
@@ -3204,11 +3560,26 @@
 
             battleState.party.forEach(u => {
                 if (u.hp <= 0) {
-                    applyEndureOrReviveUnit(u, pushBattleLog);
+                    applyEndureOrReviveUnit(u, pushBattleLog, battleState.party, battleState.enemies);
                 }
                 if (u.hp <= 0 || u.skillSealedTurns > 0) return;
 
-                // 音無あふ：体力10%以下で一度だけ50%回復
+                if (u.passive && u.passive.type === 'doomer_hallucination' && !u.doomerActive) {
+                    if (u.hp <= u.maxHp * 0.5) {
+                        u.doomerActive = true;
+                        const mult = u.passive.mult || 2;
+                        u.maxHp *= mult;
+                        u.hp *= mult;
+                        u.maxMp *= mult;
+                        u.mp = Math.min(u.maxMp, u.mp * mult);
+                        u.atk *= mult;
+                        u.def *= mult;
+                        u.spd = Math.min(65, u.spd * mult);
+                        playSfx('levelup');
+                        pushBattleLog(`🌃【${u.passive.name}】HP半減！${u.creator.name}が夜の間に間に幻覚を見て全ステータスが2倍になった！（以後毎ターンHP5%減少）`);
+                    }
+                }
+
                 if (u.passive && u.passive.type === 'pinch_heal_once' && !u.pinchHealedUsed) {
                     if (u.hp <= u.maxHp * u.passive.thresholdRatio) {
                         u.pinchHealedUsed = true;
@@ -3219,7 +3590,6 @@
                     }
                 }
 
-                // 藤原ハガネ：相手のHPが半分になると全ステータス+10%アップ
                 if (u.passive && u.passive.type === 'enemy_half_hp_all_up' && !u.allStatsBoosted && anyEnemyHalfHp) {
                     u.allStatsBoosted = true;
                     const ratio = u.passive.ratio || 0.10;
@@ -3279,7 +3649,7 @@
                         ${generateCreatorIllustration(unit.creator, "w-12 h-12")}
                         <div>
                             <h4 class="font-black text-white text-base">${unit.creator.name}（Lv.${unit.level}）</h4>
-                            <p class="text-[11px] text-slate-400">HP ${unit.hp}/${unit.maxHp} | <span class="text-indigo-300 font-bold">MP ${unit.mp}/${unit.maxMp}</span> | ATK ${unit.atk + unit.bonusAtk} | DEF ${unit.def + unit.bonusDef}</p>
+                            <p class="text-[11px] text-slate-400">HP ${unit.hp}/${unit.maxHp} | <span class="text-indigo-300 font-bold">MP ${unit.mp}/${unit.maxMp}</span> | ATK ${Math.round((unit.atk + unit.bonusAtk) * (unit.tempAtkMult || 1))} | DEF ${unit.def + unit.bonusDef}</p>
                         </div>
                     </div>
                     <button onclick="closeSkillPopup()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white cursor-pointer">
@@ -3296,14 +3666,15 @@
                     <p class="text-xs font-black text-miku mb-2">発動する技を選択（${unit.acted ? '※このターン行動済み' : '行動可能'}）</p>
                     <div class="space-y-2 mb-3">
                         ${unit.skills.map((sk, sIdx) => {
-                            const mpNeed = sIdx === 1 ? (sk.mpCost || 0) : 0;
+                            const mpNeed = sIdx === 1 ? (sk.consumeAllMp ? 1 : (sk.mpCost || 0)) : 0;
                             const lackMp = unit.mp < mpNeed;
                             const disabled = unit.acted || lackMp;
+                            const mpBadgeText = sk.consumeAllMp ? `MP全消費 (現在${unit.mp})` : `必要MP: ${mpNeed}`;
                             return `
                                 <button ${disabled ? 'disabled' : `onclick="executePlayerSkill(${partyIndex}, ${sIdx})"`} class="w-full text-left p-3 rounded-2xl border transition ${disabled ? 'bg-slate-900 border-slate-800 opacity-50 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-700 border-miku/40 cursor-pointer'}">
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="font-black text-sm text-white">${sk.name}</span>
-                                        ${sIdx === 1 ? `<span class="text-[11px] font-black px-2 py-0.5 rounded-full ${lackMp ? 'bg-rose-500/20 text-rose-300' : 'bg-indigo-500/25 text-indigo-300'}">必要MP: ${mpNeed}</span>` : `<span class="text-[10px] font-bold text-slate-400">消費MP: 0</span>`}
+                                        ${sIdx === 1 ? `<span class="text-[11px] font-black px-2 py-0.5 rounded-full ${lackMp ? 'bg-rose-500/20 text-rose-300' : 'bg-indigo-500/25 text-indigo-300'}">${mpBadgeText}</span>` : `<span class="text-[10px] font-bold text-slate-400">消費MP: 0</span>`}
                                     </div>
                                     <div class="text-xs text-slate-300 mt-0.5">${sk.desc}</div>
                                 </button>
@@ -3341,7 +3712,7 @@
         }
 
         function computeDamage(attackerUnit, basePower, targetEnemy, ignoreDef = 0) {
-            let effAtk = attackerUnit.atk + attackerUnit.bonusAtk;
+            let effAtk = Math.round((attackerUnit.atk + attackerUnit.bonusAtk) * (attackerUnit.tempAtkMult || 1));
             if (attackerUnit.passive && attackerUnit.passive.type === 'low_hp_atk') {
                 if (attackerUnit.hp <= attackerUnit.maxHp * 0.5) {
                     effAtk += attackerUnit.passive.bonusAtk;
@@ -3363,16 +3734,21 @@
         function executePlayerSkill(partyIndex, skillIndex) {
             if (!battleState || battleState.busy) return;
             const unit = battleState.party[partyIndex];
-            if (!unit || unit.hp <= 0 || unit.acted) return;
+            if (!unit || unit.acted || unit.hp <= 0) return;
+
             const skill = unit.skills[skillIndex];
             if (!skill) return;
 
-            const mpNeed = skillIndex === 1 ? (skill.mpCost || 0) : 0;
+            const mpNeed = skillIndex === 1 ? (skill.consumeAllMp ? 1 : (skill.mpCost || 0)) : 0;
             if (unit.mp < mpNeed) {
                 showToast(`MPが足りません（必要MP: ${mpNeed} / 現在MP: ${unit.mp}）`);
                 return;
             }
-            if (mpNeed > 0) {
+            let spentMp = mpNeed;
+            if (skillIndex === 1 && skill.consumeAllMp) {
+                spentMp = unit.mp;
+                unit.mp = 0;
+            } else if (mpNeed > 0) {
                 unit.mp = Math.max(0, unit.mp - mpNeed);
             }
 
@@ -3388,32 +3764,146 @@
                 hitCount = skill.hits || 2;
             } else if (passiveActive && unit.passive && unit.passive.type === 'triple_hit' && Math.random() * 100 < unit.passive.chance) {
                 hitCount = 3;
-                pushBattleLog(`【${unit.passive.name}】3回連続攻撃が発動！`);
             } else if (passiveActive && unit.passive && unit.passive.type === 'double_hit' && Math.random() * 100 < unit.passive.chance) {
                 hitCount = 2;
-                pushBattleLog(`【${unit.passive.name}】2回連続攻撃が発動！`);
             }
 
-            if (skill.type === 'random_fixed' && primaryEnemy) {
+            if (skill.type === 'buff_party_all_stats_pct') {
+                const ratio = skill.ratio || 0.10;
+                battleState.party.forEach(ally => {
+                    if (ally && ally.hp > 0) {
+                        const hpGain = Math.max(1, Math.round(ally.maxHp * ratio));
+                        ally.maxHp += hpGain;
+                        ally.hp += hpGain;
+                        ally.atk = Math.round(ally.atk * (1 + ratio));
+                        ally.def = Math.round(ally.def * (1 + ratio));
+                        ally.spd = Math.min(60, Math.round(ally.spd * (1 + ratio) + 1));
+                    }
+                });
+                playSfx('levelup');
+                pushBattleLog(`🌌 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）！前衛・後衛の味方全員の全ステータスが10%アップ！`);
+            } else if (skill.type === 'restore_ally_mp') {
+                const gain = skill.mpGain || 3;
+                const candidates = getAliveParty().filter(p => p.uid !== unit.uid && p.mp < p.maxMp);
+                const targetAlly = candidates.sort((a, b) => (a.mp / a.maxMp) - (b.mp / b.maxMp))[0] || getAliveParty().find(p => p.uid !== unit.uid) || unit;
+                const actualMp = Math.min(targetAlly.maxMp - targetAlly.mp, gain);
+                targetAlly.mp += actualMp;
+                playSfx('heal');
+                pushBattleLog(`✨ ${unit.creator.name} の「${skill.name}」で ${targetAlly.creator.name} のMPを+${actualMp}回復！`);
+            } else if (skill.type === 'heal_front_flat') {
+                const rec = skill.heal || 30;
+                battleState.party.slice(0, 2).forEach(f => {
+                    if (f && f.hp > 0) f.hp = Math.min(f.maxHp, f.hp + rec);
+                });
+                playSfx('heal');
+                pushBattleLog(`🥤 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で前衛を${rec}回復！`);
+            } else if (skill.type === 'decay_heal_pct') {
+                const ratio = Math.max(0, (skill.startRatio || 0.20) - (unit.brainrotUses || 0) * (skill.stepDown || 0.05));
+                unit.brainrotUses = (unit.brainrotUses || 0) + 1;
+                const rec = Math.round(unit.maxHp * ratio);
+                const actual = Math.min(unit.maxHp - unit.hp, rec);
+                unit.hp += actual;
+                playSfx('heal');
+                pushBattleLog(`🧠 ${unit.creator.name} の「${skill.name}」でHPを${Math.round(ratio * 100)}%（+${actual}）回復！`);
+            } else if (skill.type === 'buff_front_all_stats_pct') {
+                const ratio = skill.ratio || 0.15;
+                battleState.party.slice(0, 2).forEach(f => {
+                    if (f && f.hp > 0) {
+                        const hpGain = Math.max(1, Math.round(f.maxHp * ratio));
+                        f.maxHp += hpGain;
+                        f.hp += hpGain;
+                        f.atk = Math.round(f.atk * (1 + ratio));
+                        f.def = Math.round(f.def * (1 + ratio));
+                        f.spd = Math.min(60, Math.round(f.spd * (1 + ratio) + 1));
+                    }
+                });
+                playSfx('levelup');
+                pushBattleLog(`🎪 ${unit.creator.name} の「${skill.name}」！前衛の味方全員の全ステータスが15%アップ！`);
+            } else if (skill.type === 'fixed_brainwash' && primaryEnemy) {
+                const dealt = skill.fixedDamage || 40;
+                primaryEnemy.hp = Math.max(0, primaryEnemy.hp - dealt);
+                primaryEnemy.brainwashTurns = Math.max(primaryEnemy.brainwashTurns || 0, skill.turns || 3);
+                primaryEnemy.brainwashChance = skill.ffChance || 50;
+                if (unit.fireEnchanted && primaryEnemy.hp > 0) primaryEnemy.burnTurns = Math.max(primaryEnemy.burnTurns, 4);
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 80);
+                pushBattleLog(`🌀 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で${primaryEnemy.name}に${dealt}ダメージ＆3ターンの洗脳状態にした！`);
+            } else if (skill.type === 'multi_fixed' && primaryEnemy) {
+                const perHit = skill.damagePerHit || 44;
+                const hits = skill.hits || 2;
+                const totalDealt = perHit * hits;
+                primaryEnemy.hp = Math.max(0, primaryEnemy.hp - totalDealt);
+                if (unit.fireEnchanted && primaryEnemy.hp > 0) primaryEnemy.burnTurns = Math.max(primaryEnemy.burnTurns, 4);
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 80);
+                pushBattleLog(`🌊 ${unit.creator.name} の「${skill.name}」で${primaryEnemy.name}に${perHit}×${hits}ダメージ（合計${totalDealt}）！`);
+            } else if (skill.type === 'aoe_multi_fixed') {
+                const perHit = skill.damagePerHit || 10;
+                const hits = skill.hits || 3;
+                const eachTotal = perHit * hits;
+                let totalDealt = 0;
+                aliveEnemies.forEach(en => {
+                    en.hp = Math.max(0, en.hp - eachTotal);
+                    totalDealt += eachTotal;
+                    if (unit.fireEnchanted && en.hp > 0) en.burnTurns = Math.max(en.burnTurns, 4);
+                });
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 90);
+                pushBattleLog(`🔫 ${unit.creator.name} の「${skill.name}」で敵全体に${perHit}×${hits}ダメージ（合計${totalDealt}）！`);
+            } else if (skill.type === 'all_bet_doom') {
+                const ratio = skill.ratio || 0.80;
+                const hpGain = Math.max(1, Math.round(unit.maxHp * ratio));
+                unit.maxHp += hpGain;
+                unit.hp += hpGain;
+                unit.atk = Math.round(unit.atk * (1 + ratio));
+                unit.def = Math.round(unit.def * (1 + ratio));
+                unit.spd = Math.min(65, Math.round(unit.spd * (1 + ratio) + 2));
+                unit.doomCountdown = skill.doomTurns || 5;
+                playSfx('levelup');
+                pushBattleLog(`💀 ${unit.creator.name} の「${skill.name}」（MP全消費:${spentMp}）！全ステータスが80%上昇！（5ターン後に必ず戦闘不能）`);
+            } else if (skill.type === 'random_fixed' && primaryEnemy) {
                 const minD = skill.minDamage || 10;
                 const maxD = skill.maxDamage || 80;
-                let totalDealt = 0;
-                for (let h = 0; h < hitCount; h++) {
-                    if (primaryEnemy.hp <= 0) break;
-                    const roll = Math.floor(Math.random() * (maxD - minD + 1)) + minD;
-                    primaryEnemy.hp = Math.max(0, primaryEnemy.hp - roll);
-                    totalDealt += roll;
-                }
+                const dealt = Math.floor(Math.random() * (maxD - minD + 1)) + minD;
+                primaryEnemy.hp = Math.max(0, primaryEnemy.hp - dealt);
                 if (unit.fireEnchanted && primaryEnemy.hp > 0) {
                     primaryEnemy.burnTurns = Math.max(primaryEnemy.burnTurns, 4);
                 }
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 80);
-                pushBattleLog(`🎲 ${unit.creator.name} の「${skill.name}」で曖昧さを保ったまま${primaryEnemy.name}に${totalDealt}ダメージ！`);
+                pushBattleLog(`🎲 ${unit.creator.name} の「${skill.name}」で${primaryEnemy.name}にランダム${dealt}ダメージ！`);
             } else if (skill.type === 'seal_skill' && primaryEnemy) {
-                primaryEnemy.skillSealedTurns = Math.max(primaryEnemy.skillSealedTurns || 0, skill.sealTurns || 2);
+                const turns = skill.sealTurns || 2;
+                primaryEnemy.skillSealedTurns = Math.max(primaryEnemy.skillSealedTurns || 0, turns);
                 playSfx('skill');
-                pushBattleLog(`🚫 ${unit.creator.name} の「${skill.name}」（MP-${mpNeed}）で${primaryEnemy.name}のスキルを${skill.sealTurns || 2}ターン無効化！`);
+                pushBattleLog(`🚫 ${unit.creator.name} の「${skill.name}」（MP-${mpNeed}）で${primaryEnemy.name}のスキルを${turns}ターン無効化した！`);
+            } else if (skill.type === 'fixed_paralyze' && primaryEnemy) {
+                const dealt = skill.fixedDamage || 30;
+                primaryEnemy.hp = Math.max(0, primaryEnemy.hp - dealt);
+                primaryEnemy.paralyzeTurns = Math.max(primaryEnemy.paralyzeTurns || 0, skill.paralyzeTurns || 4);
+                if (unit.fireEnchanted && primaryEnemy.hp > 0) {
+                    primaryEnemy.burnTurns = Math.max(primaryEnemy.burnTurns, 4);
+                }
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 80);
+                pushBattleLog(`⚡ ${unit.creator.name} の「${skill.name}」で${primaryEnemy.name}に${dealt}ダメージ＆麻痺状態（25%で攻撃不可）にした！`);
+            } else if (skill.type === 'weaken_atk_pct' && primaryEnemy) {
+                const pct = skill.pct || 0.10;
+                const pctLabel = Math.round(pct * 100);
+                const down = Math.max(1, Math.round(primaryEnemy.atk * pct));
+                primaryEnemy.atk = Math.max(1, primaryEnemy.atk - down);
+                playSfx('skill');
+                pushBattleLog(`👢 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で${primaryEnemy.name}の攻撃力が${pctLabel}%（-${down}）ダウン！`);
+            } else if (skill.type === 'all_bet_boost') {
+                const ratio = skill.ratio || 0.80;
+                const hpGain = Math.max(1, Math.round(unit.maxHp * ratio));
+                unit.maxHp += hpGain;
+                unit.hp += hpGain;
+                unit.atk = Math.round(unit.atk * (1 + ratio));
+                unit.def = Math.round(unit.def * (1 + ratio));
+                unit.spd = Math.min(60, Math.round(unit.spd * (1 + ratio) + 2));
+                playSfx('levelup');
+                pushBattleLog(`🎰 ${unit.creator.name} の「${skill.name}」（MP全消費:${spentMp}）！振り切り全BETで全ステータスが80%上昇！`);
             } else if (skill.type === 'fixed_stun' && primaryEnemy) {
                 const dealt = skill.fixedDamage || 30;
                 primaryEnemy.hp = Math.max(0, primaryEnemy.hp - dealt);
@@ -3448,12 +3938,77 @@
                     logMsg += ` しかし自身も金縛りに遭い動けなくなった！`;
                 }
                 pushBattleLog(logMsg);
+            } else if (skill.type === 'fixed_def_down' && primaryEnemy) {
+                const dealt = skill.fixedDamage || 35;
+                const down = skill.defDown || 1;
+                primaryEnemy.hp = Math.max(0, primaryEnemy.hp - dealt);
+                primaryEnemy.defDown += down;
+                if (unit.fireEnchanted && primaryEnemy.hp > 0) {
+                    primaryEnemy.burnTurns = Math.max(primaryEnemy.burnTurns, 4);
+                }
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 80);
+                pushBattleLog(`⚔️ ${unit.creator.name} の「${skill.name}」で${primaryEnemy.name}に${dealt}ダメージ＆防御力−${down}！`);
+            } else if (skill.type === 'def_down_only' && primaryEnemy) {
+                const down = skill.defDown || 3;
+                primaryEnemy.defDown += down;
+                playSfx('skill');
+                pushBattleLog(`🙏 ${unit.creator.name} の「${skill.name}」で${primaryEnemy.name}の防御力を−${down}下げた！`);
+            } else if (skill.type === 'debuff_immune') {
+                const turns = skill.turns || 8;
+                unit.debuffImmuneTurns = Math.max(unit.debuffImmuneTurns || 0, turns);
+                unit.stunTurns = 0;
+                unit.paralyzeTurns = 0;
+                unit.skillSealedTurns = 0;
+                playSfx('heal');
+                pushBattleLog(`🛡️ ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）でデバフを${turns}ターン無効化した！`);
+            } else if (skill.type === 'single_dot_pct' && primaryEnemy) {
+                const pct = skill.pct || 0.03;
+                const pctLabel = Math.round(pct * 100);
+                const turns = skill.turns || 4;
+                const dotLabel = skill.label || skill.name;
+                primaryEnemy.meltDotTurns = Math.max(primaryEnemy.meltDotTurns || 0, turns);
+                primaryEnemy.meltDotPct = pct;
+                primaryEnemy.meltDotLabel = dotLabel;
+                playSfx('skill');
+                pushBattleLog(`💧 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）！${primaryEnemy.name}を毎ターン${pctLabel}%ずつ削る！`);
+            } else if (skill.type === 'rewind_front_hp') {
+                battleState.party.slice(0, 2).forEach(f => {
+                    if (f && f.hp > 0) {
+                        f.hp = Math.min(f.maxHp, Math.max(1, f.prevTurnHp || f.hp));
+                    }
+                });
+                playSfx('heal');
+                pushBattleLog(`⏪ ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）！前衛のHPが1ターン前の状態に戻った！`);
+            } else if (skill.type === 'weaken_all_stats_pct' && primaryEnemy) {
+                const pct = skill.pct || 0.10;
+                const hpDown = Math.max(1, Math.round(primaryEnemy.maxHp * pct));
+                primaryEnemy.maxHp = Math.max(1, primaryEnemy.maxHp - hpDown);
+                primaryEnemy.hp = Math.min(primaryEnemy.maxHp, Math.max(1, primaryEnemy.hp - hpDown));
+                primaryEnemy.atk = Math.max(1, Math.round(primaryEnemy.atk * (1 - pct)));
+                primaryEnemy.def = Math.max(0, Math.round(primaryEnemy.def * (1 - pct)));
+                primaryEnemy.spd = Math.max(0, Math.round(primaryEnemy.spd * (1 - pct)));
+                playSfx('skill');
+                pushBattleLog(`😛 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）！${primaryEnemy.name}の全ステータスが10%ダウンした！`);
             } else if (skill.type === 'fixed_attack' && primaryEnemy) {
                 const dealt = skill.fixedDamage || 35;
                 primaryEnemy.hp = Math.max(0, primaryEnemy.hp - dealt);
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 80);
                 let logMsg = `⚔️ ${unit.creator.name} の「${skill.name}」で${primaryEnemy.name}に${dealt}ダメージ！`;
+                if (unit.fireEnchanted && primaryEnemy.hp > 0) {
+                    primaryEnemy.burnTurns = Math.max(primaryEnemy.burnTurns, 4);
+                    logMsg += ` さらに火傷状態を付与！`;
+                }
+                pushBattleLog(logMsg);
+            } else if (skill.type === 'fixed_acc_down' && primaryEnemy) {
+                const dealt = skill.fixedDamage || 80;
+                const accDown = skill.accDown || 8;
+                primaryEnemy.hp = Math.max(0, primaryEnemy.hp - dealt);
+                primaryEnemy.accDown = (primaryEnemy.accDown || 0) + accDown;
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 80);
+                let logMsg = `🕶️ ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で${primaryEnemy.name}の命中率を${accDown}%下げ、${dealt}ダメージ！`;
                 if (unit.fireEnchanted && primaryEnemy.hp > 0) {
                     primaryEnemy.burnTurns = Math.max(primaryEnemy.burnTurns, 4);
                     logMsg += ` さらに火傷状態を付与！`;
@@ -3490,6 +4045,7 @@
                 pushBattleLog(`🛡️ ${unit.creator.name} が「${skill.name}」（MP-${mpNeed}）を発動！自身の防御力+${gain}！`);
             } else if (skill.type === 'buff_all_stats_pct') {
                 const ratio = skill.ratio || 0.20;
+                const pctLabel = Math.round(ratio * 100);
                 const hpGain = Math.max(1, Math.round(unit.maxHp * ratio));
                 unit.maxHp += hpGain;
                 unit.hp += hpGain;
@@ -3497,7 +4053,7 @@
                 unit.def = Math.round(unit.def * (1 + ratio));
                 unit.spd = Math.min(50, Math.round(unit.spd * (1 + ratio) + 1));
                 playSfx('levelup');
-                pushBattleLog(`⚡ ${unit.creator.name} が「${skill.name}」（MP-${mpNeed}）を発動！全ステータス+20%アップ！`);
+                pushBattleLog(`⚡ ${unit.creator.name} が「${skill.name}」（MP-${mpNeed}）を発動！全ステータス+${pctLabel}%アップ！`);
             } else if (skill.type === 'aoe_fixed') {
                 const dmgEach = skill.fixedDamage || 30;
                 let totalDealt = 0;
@@ -3516,7 +4072,7 @@
                 const actual = Math.min(unit.maxHp - unit.hp, rec);
                 unit.hp += actual;
                 playSfx('heal');
-                pushBattleLog(`💤 ${unit.creator.name} が「${skill.name}」でHPを10%（+${actual}）回復！`);
+                pushBattleLog(`💤 ${unit.creator.name} が「${skill.name}」でHPを${Math.round((skill.healRatio || 0.10) * 100)}%（+${actual}）回復！`);
             } else if (skill.type === 'buff_front_def_pct') {
                 const pct = skill.defPct || 0.03;
                 battleState.party.slice(0, 2).forEach(front => {
@@ -3591,7 +4147,14 @@
                 }
             }
 
-            // Neru固有スキル「再教育」：20%の確率で味方に攻撃する
+            const isOffensiveAction = ['fixed_attack', 'aoe_fixed', 'multi_fixed', 'aoe_multi_fixed', 'fixed_brainwash', 'random_fixed', 'fixed_paralyze', 'fixed_stun', 'recoil_attack', 'fixed_def_down', 'drunk_fixed_attack', 'aoe', 'attack', 'multi', 'drain', 'pierce', 'weaken_atk'].includes(skill.type);
+            if (isOffensiveAction && passiveActive && unit.passive && unit.passive.type === 'sin_stack_atk_pct') {
+                unit.sinStacks = (unit.sinStacks || 0) + 1;
+                const gain = Math.max(1, Math.round(unit.atk * (unit.passive.pct || 0.05)));
+                unit.bonusAtk += gain;
+                pushBattleLog(`✝️【${unit.passive.name}】Errare humanum est…蓄積した罪（${unit.sinStacks}回）により${unit.creator.name}の攻撃力が5%（+${gain}）上がった！`);
+            }
+
             if (passiveActive && unit.passive && unit.passive.type === 'reeducation_ff') {
                 const allies = getAliveParty().filter(p => p.uid !== unit.uid);
                 if (allies.length > 0 && Math.random() * 100 < (unit.passive.chance || 20)) {
@@ -3630,7 +4193,6 @@
             renderBattleArena();
 
             setTimeout(() => {
-                // 後衛のHP自動回復（最大HPの12%）＆全生存ユニットMP回復（+3）
                 battleState.party.forEach((u, idx) => {
                     if (u.hp <= 0) return;
                     if (idx >= 2) {
@@ -3644,7 +4206,6 @@
                     u.mp = Math.min(u.maxMp, u.mp + 3);
                 });
 
-                // ターン終了時パッシブ（あばらや：サ終 / syudou：コールボーイ / 原口沙輔：放送 / 柊キライ：ディミヌエンド / 再生）
                 battleState.party.forEach((u, idx) => {
                     if (u.hp <= 0 || !u.passive || u.skillSealedTurns > 0) return;
                     if (u.passive.type === 'regen') {
@@ -3653,6 +4214,58 @@
                             u.hp += actual;
                             pushBattleLog(`【${u.passive.name}】${u.creator.name}がHP${actual}回復！`);
                         }
+                    } else if (u.passive.type === 'regen_pct') {
+                        const rec = Math.max(1, Math.round(u.maxHp * (u.passive.pct || 0.01)));
+                        const actual = Math.min(u.maxHp - u.hp, rec);
+                        if (actual > 0) {
+                            u.hp += actual;
+                            pushBattleLog(`【${u.passive.name}】${u.creator.name}のHPが1%（+${actual}）回復！`);
+                        }
+                    } else if (u.passive.type === 'front_regen_pct' && idx < 2) {
+                        const pct = u.passive.pct || 0.05;
+                        battleState.party.slice(0, 2).forEach(f => {
+                            if (f && f.hp > 0) {
+                                const rec = Math.max(1, Math.round(f.maxHp * pct));
+                                const actual = Math.min(f.maxHp - f.hp, rec);
+                                if (actual > 0) {
+                                    f.hp += actual;
+                                    pushBattleLog(`🐰【${u.passive.name}】前衛の${f.creator.name}のHPが5%（+${actual}）回復！`);
+                                }
+                            }
+                        });
+                    } else if (u.passive.type === 'front_party_heal_flat' && idx < 2) {
+                        const healVal = u.passive.heal || 3;
+                        battleState.party.forEach(ally => {
+                            if (ally && ally.hp > 0) {
+                                ally.hp = Math.min(ally.maxHp, ally.hp + healVal);
+                            }
+                        });
+                        pushBattleLog(`💐【${u.passive.name}】味方全員のHPが${healVal}回復！`);
+                    } else if (u.passive.type === 'turn_atk_pct') {
+                        const gain = Math.max(1, Math.round(u.atk * (u.passive.pct || 0.05)));
+                        u.bonusAtk += gain;
+                        pushBattleLog(`☄️【${u.passive.name}】${u.creator.name}の攻撃力が5%（+${gain}）上昇！`);
+                    } else if (u.passive.type === 'sleepwalker_trade') {
+                        const hpLoss = Math.max(1, Math.round(u.maxHp * (u.passive.hpLossPct || 0.05)));
+                        u.hp = Math.max(0, u.hp - hpLoss);
+                        const atkGain = Math.max(1, Math.round(u.atk * (u.passive.atkGainPct || 0.05)));
+                        u.bonusAtk += atkGain;
+                        pushBattleLog(`🌙【${u.passive.name}】${u.creator.name}のHPが5%（-${hpLoss}）減少し、攻撃力が5%（+${atkGain}）上昇した！`);
+                    } else if (u.passive.type === 'gluttony_regen_slow') {
+                        const rec = Math.max(1, Math.round(u.maxHp * (u.passive.healPct || 0.10)));
+                        const actual = Math.min(u.maxHp - u.hp, rec);
+                        u.hp += actual;
+                        u.spd = Math.max(0, u.spd - (u.passive.spdDown || 1));
+                        pushBattleLog(`🍔【${u.passive.name}】${u.creator.name}が10%（+${actual}）回復し、スピードが−1%下がった！`);
+                    } else if (u.passive.type === 'turn_all_stats_pct') {
+                        const pct = u.passive.pct || 0.01;
+                        const hpGain = Math.max(1, Math.round(u.maxHp * pct));
+                        u.maxHp += hpGain;
+                        u.hp += hpGain;
+                        u.atk += Math.max(1, Math.round(u.atk * pct));
+                        u.def += Math.max(1, Math.round(u.def * pct));
+                        u.spd = Math.min(60, u.spd + 1);
+                        pushBattleLog(`👑【${u.passive.name}】${u.creator.name}の全ステータスが1%上昇した！`);
                     } else if (u.passive.type === 'turn_end_atk') {
                         u.bonusAtk += (u.passive.atkGain || 1);
                         pushBattleLog(`【${u.passive.name}】${u.creator.name}の攻撃力が+${u.passive.atkGain || 1}上昇！（現在ATK ${u.atk + u.bonusAtk}）`);
@@ -3686,13 +4299,31 @@
                             if (en.hp > 0) {
                                 const drain = Math.max(1, Math.round(en.maxHp * pct));
                                 en.hp = Math.max(0, en.hp - drain);
-                                pushBattleLog(`🩸【${u.passive.name}】${en.name}のHPを1%（${drain}）下げた！`);
+                                pushBattleLog(`🩸【${u.passive.name}】${en.name}のHPを${Math.round(pct * 100)}%（${drain}）下げた！`);
                             }
                         });
                     }
+
+                    if (u.doomerActive && u.hp > 0) {
+                        const drain = Math.max(1, Math.round(u.maxHp * 0.05));
+                        u.hp = Math.max(0, u.hp - drain);
+                        pushBattleLog(`🌃【ドゥーマー】幻覚の代償で${u.creator.name}のHPが5%（${drain}）減少！`);
+                    }
+
+                    if (u.doomCountdown > 0 && u.hp > 0) {
+                        u.doomCountdown -= 1;
+                        if (u.doomCountdown <= 0) {
+                            u.hp = 0;
+                            u.endureUsed = true;
+                            u.revivedUsed = true;
+                            playSfx('hit');
+                            pushBattleLog(`💀【ジャンキーナイトオーケストラ】5ターン経過し、${u.creator.name}は力尽きた…！`);
+                        } else {
+                            pushBattleLog(`⏳ ${u.creator.name} の死のカウントダウン（残り${u.doomCountdown}ターン）`);
+                        }
+                    }
                 });
 
-                // 火傷＆Dec.継続スリップダメージ
                 battleState.enemies.forEach(en => {
                     if (en.hp > 0 && en.burnTurns > 0) {
                         const burnDmg = Math.max(1, Math.round(en.maxHp * 0.01));
@@ -3706,6 +4337,13 @@
                         en.decDotTurns -= 1;
                         pushBattleLog(`🌧️ 雨がやまないディセンバー！${en.name}のHPが3%（${decDmg}）削られた！`);
                     }
+                    if (en.hp > 0 && en.meltDotTurns > 0) {
+                        const dotPct = en.meltDotPct || 0.03;
+                        const meltDmg = Math.max(1, Math.round(en.maxHp * dotPct));
+                        en.hp = Math.max(0, en.hp - meltDmg);
+                        en.meltDotTurns -= 1;
+                        pushBattleLog(`💧 ${en.meltDotLabel || 'メルト'}！${en.name}のHPが${Math.round(dotPct * 100)}%（${meltDmg}）削られた！`);
+                    }
                 });
 
                 checkReactivePassives();
@@ -3714,42 +4352,127 @@
                     return;
                 }
 
-                // 敵ターン
-                const aliveEnemies = getAliveEnemies();
-                aliveEnemies.forEach(en => {
-                    if (en.skillSealedTurns > 0) {
-                        en.skillSealedTurns -= 1;
-                    }
-                    if (en.stunTurns > 0) {
-                        pushBattleLog(`🌀 ${en.name} は行動不能で動けない！（残り${en.stunTurns}ターン）`);
-                        en.stunTurns -= 1;
-                        return;
-                    }
-
-                    normalizeFrontlineIfNeeded();
-                    const front = getFrontlineUnits();
-                    if (front.length === 0) return;
-                    const target = front[Math.floor(Math.random() * front.length)];
-
-                    if (Math.random() * 100 < target.spd) {
-                        playSfx('dodge');
-                        pushBattleLog(`${target.creator.name} は ${en.name} の攻撃を回避した！（SPD ${target.spd}%）`);
-                    } else {
-                        const dmg = Math.max(1, Math.round(en.atk - (target.def + target.bonusDef)));
-                        target.hp = Math.max(0, target.hp - dmg);
-                        playSfx('hit');
-                        pushBattleLog(`${en.name} の攻撃！${target.creator.name} に${dmg}ダメージ`);
-                        if (target.hp <= 0) {
-                            if (!applyEndureOrReviveUnit(target, pushBattleLog)) {
-                                pushBattleLog(`${target.creator.name} は戦闘不能になった…`);
+                battleState.party.forEach(u => {
+                    if (!u || u.hp <= 0 || (u.skillSealedTurns || 0) > 0) return;
+                    if (u.passive && u.passive.type === 'villain_hp_swap' && !u.pinchHealedUsed) {
+                        if (u.hp <= u.maxHp * 0.5) {
+                            const backAllies = battleState.party.slice(2, 4).filter(b => b && b.hp > 0);
+                            if (backAllies.length > 0) {
+                                u.pinchHealedUsed = true;
+                                const targetAlly = backAllies[Math.floor(Math.random() * backAllies.length)];
+                                const myOldHp = u.hp;
+                                const allyOldHp = targetAlly.hp;
+                                u.hp = Math.min(u.maxHp, Math.max(1, allyOldHp));
+                                targetAlly.hp = Math.min(targetAlly.maxHp, Math.max(1, myOldHp));
+                                playSfx('skill');
+                                pushBattleLog(`🌹【${u.passive.name}】HP半減！${u.creator.name}（HP${myOldHp}）と後衛の${targetAlly.creator.name}（HP${allyOldHp}）のHPを入れ替えた！`);
                             }
                         }
                     }
                 });
 
+                battleState.enemies.forEach(en => {
+                    if (en.hp <= 0) return;
+                    if (en.stunTurns > 0) {
+                        pushBattleLog(`🌀 ${en.name} は行動不能で動けない！（残り${en.stunTurns}ターン）`);
+                        en.stunTurns -= 1;
+                        return;
+                    }
+                    if (en.paralyzeTurns > 0) {
+                        en.paralyzeTurns -= 1;
+                        if (Math.random() < 0.25) {
+                            pushBattleLog(`⚡ ${en.name} は麻痺して攻撃できない！`);
+                            return;
+                        }
+                    }
+
+                    if (en.brainwashTurns > 0) {
+                        en.brainwashTurns -= 1;
+                        if (Math.random() * 100 < (en.brainwashChance || 50)) {
+                            const others = getAliveEnemies().filter(o => o.uid !== en.uid);
+                            const allyTarget = others.length > 0 ? others[Math.floor(Math.random() * others.length)] : en;
+                            const bwDmg = Math.max(1, Math.round(en.atk - Math.max(0, allyTarget.def - allyTarget.defDown)));
+                            allyTarget.hp = Math.max(0, allyTarget.hp - bwDmg);
+                            playSfx('hit');
+                            pushBattleLog(`🌀【メズマライザー洗脳】${en.name} は洗脳されて味方の ${allyTarget.name} に${bwDmg}ダメージを与えた！`);
+                            return;
+                        }
+                    }
+
+                    normalizeFrontlineIfNeeded();
+                    const front = getFrontlineUnits();
+                    if (front.length === 0) return;
+
+                    const isAoeAttack = front.length >= 2 && Math.random() < 0.35;
+                    const targets = isAoeAttack ? [...front] : [front[Math.floor(Math.random() * front.length)]];
+                    if (isAoeAttack) {
+                        pushBattleLog(`💥 ${en.name} の範囲攻撃！前衛全体に衝撃波が襲いかかる！`);
+                    }
+
+                    targets.forEach(target => {
+                        if (!target || target.hp <= 0) return;
+                        const targetPassiveActive = (target.skillSealedTurns || 0) <= 0;
+                        const effectiveEvade = Math.min(90, target.spd + (en.accDown || 0));
+                        if (targetPassiveActive && target.passive && target.passive.type === 'dissociate_nullify' && Math.random() * 100 < (target.passive.chance || 10)) {
+                            playSfx('dodge');
+                            pushBattleLog(`🐙【${target.passive.name}】${target.creator.name}が乖離して ${en.name} の攻撃を無効化した！`);
+                        } else if (targetPassiveActive && target.passive && target.passive.type === 'clone_evade' && Math.random() * 100 < (target.passive.chance || 30)) {
+                            playSfx('dodge');
+                            pushBattleLog(`🚃【${target.passive.name}】${target.creator.name}は分身しているため ${en.name} の攻撃が当たらなかった！（30%回避）`);
+                        } else if (Math.random() * 100 < effectiveEvade) {
+                            playSfx('dodge');
+                            pushBattleLog(`${target.creator.name} は ${en.name} の攻撃を回避した！（回避率 ${effectiveEvade}%）`);
+                        } else {
+                            const rawAtk = isAoeAttack ? Math.round(en.atk * 0.78) : en.atk;
+                            const dmg = Math.max(1, Math.round(rawAtk - (target.def + target.bonusDef)));
+                            target.hp = Math.max(0, target.hp - dmg);
+                            playSfx('hit');
+                            pushBattleLog(`${en.name} の${isAoeAttack ? '範囲攻撃' : '攻撃'}！${target.creator.name} に${dmg}ダメージ`);
+                            if (targetPassiveActive && target.passive && target.passive.type === 'counter_double' && Math.random() * 100 < (target.passive.chance || 20)) {
+                                const counterDmg = dmg * 2;
+                                en.hp = Math.max(0, en.hp - counterDmg);
+                                playSfx('skill');
+                                pushBattleLog(`⚡【${target.passive.name}】私の右手に触れないで！${target.creator.name}が${en.name}に倍の${counterDmg}ダメージを返した！`);
+                            }
+                        }
+                    });
+
+                    let resolvedAny = true;
+                    while (resolvedAny) {
+                        resolvedAny = false;
+                        front.forEach(t => {
+                            if (t && t.hp <= 0) {
+                                if (applyEndureOrReviveUnit(t, pushBattleLog, battleState.party, battleState.enemies)) {
+                                    resolvedAny = true;
+                                }
+                            }
+                        });
+                    }
+                    front.forEach(t => {
+                        if (t && t.hp <= 0) {
+                            pushBattleLog(`${t.creator.name} は戦闘不能になった…`);
+                        }
+                    });
+
+                    battleState.party.forEach(mimicUnit => {
+                        if (mimicUnit && mimicUnit.hp > 0 && (mimicUnit.skillSealedTurns || 0) <= 0 && mimicUnit.passive && mimicUnit.passive.type === 'chameleon_mimic') {
+                            if (en.hp > 0 && Math.random() * 100 < (mimicUnit.passive.chance || 30)) {
+                                const mimicDmg = Math.max(1, Math.round(en.atk - Math.max(0, en.def - en.defDown)));
+                                en.hp = Math.max(0, en.hp - mimicDmg);
+                                playSfx('skill');
+                                pushBattleLog(`🦎【${mimicUnit.passive.name}】${mimicUnit.creator.name}が ${en.name} の攻撃を真似して${mimicDmg}ダメージを与えた！`);
+                            }
+                        }
+                    });
+                });
+
                 checkReactivePassives();
                 normalizeFrontlineIfNeeded();
 
+                if (getAliveEnemies().length === 0) {
+                    handleStageVictory();
+                    return;
+                }
                 if (getAliveParty().length === 0) {
                     handleStageDefeat();
                     return;
@@ -3823,9 +4546,13 @@
                 const dead = e.hp <= 0;
                 const statusTags = [
                     e.burnTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 font-black">🔥火傷(${e.burnTurns})</span>` : '',
+                    e.paralyzeTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 font-black">⚡麻痺(${e.paralyzeTurns})</span>` : '',
                     e.decDotTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-black">🌧️雨削り(${e.decDotTurns})</span>` : '',
+                    e.meltDotTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-black">💧${e.meltDotLabel || 'メルト'}(${e.meltDotTurns})</span>` : '',
+                    e.brainwashTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 font-black">🌀洗脳(${e.brainwashTurns})</span>` : '',
                     e.stunTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-black">🌀行動不能(${e.stunTurns})</span>` : '',
-                    e.skillSealedTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-black">🚫スキル無効(${e.skillSealedTurns})</span>` : ''
+                    e.skillSealedTurns > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-black">🚫スキル無効(${e.skillSealedTurns})</span>` : '',
+                    (e.accDown || 0) > 0 ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-black">🕶️命中-${e.accDown}%</span>` : ''
                 ].filter(Boolean).join('');
 
                 return `
@@ -3857,8 +4584,14 @@
                 const dead = u.hp <= 0;
                 const badges = [
                     u.fireEnchanted ? '🔥火付与' : '',
+                    u.doomerActive ? '🌃幻覚2倍' : '',
+                    u.sinStacks > 0 ? `✝️罪×${u.sinStacks}` : '',
+                    u.doomCountdown > 0 ? `💀あと${u.doomCountdown}T` : '',
+                    u.paralyzeTurns > 0 ? '⚡麻痺' : '',
                     u.stunTurns > 0 ? '🌀金縛り' : '',
-                    u.skillSealedTurns > 0 ? '🚫スキル無効' : ''
+                    u.skillSealedTurns > 0 ? '🚫スキル無効' : '',
+                    u.debuffImmuneTurns > 0 ? `🛡️デバフ無効(${u.debuffImmuneTurns})` : '',
+                    (u.tempAtkMult || 1) > 1 ? '🔥ATK1.5倍' : ''
                 ].filter(Boolean).join(' ');
 
                 return `
@@ -3918,6 +4651,7 @@
                 level: spec.level,
                 hp: spec.maxHp,
                 maxHp: spec.maxHp,
+                prevTurnHp: spec.maxHp,
                 mp: spec.maxMp,
                 maxMp: spec.maxMp,
                 atk: spec.atk,
@@ -3929,12 +4663,26 @@
                 skills: spec.skills,
                 acted: false,
                 stunTurns: 0,
+                paralyzeTurns: 0,
                 skillSealedTurns: 0,
+                debuffImmuneTurns: 0,
+                tempAtkMult: 1,
+                tempAtkMultTurns: 0,
                 fireEnchanted: false,
+                accDown: 0,
                 burnTurns: 0,
                 decDotTurns: 0,
                 decDotPct: 0.03,
+                meltDotTurns: 0,
+                meltDotPct: 0.03,
+                meltDotLabel: "メルト",
+                brainwashTurns: 0,
+                brainwashChance: 50,
                 allStatsBoosted: false,
+                doomerActive: false,
+                brainrotUses: 0,
+                sinStacks: 0,
+                doomCountdown: 0,
                 pinchHealedUsed: false,
                 revivedUsed: false,
                 endureUsed: false
@@ -4188,7 +4936,7 @@
                         ${generateCreatorIllustration(unit.creator, "w-12 h-12")}
                         <div>
                             <h4 class="font-black text-white text-base">${unit.creator.name}（Lv.${unit.level}）</h4>
-                            <p class="text-[11px] text-slate-400">HP ${unit.hp}/${unit.maxHp} | <span class="text-indigo-300 font-bold">MP ${unit.mp}/${unit.maxMp}</span> | ATK ${unit.atk + unit.bonusAtk} | DEF ${unit.def + unit.bonusDef}</p>
+                            <p class="text-[11px] text-slate-400">HP ${unit.hp}/${unit.maxHp} | <span class="text-indigo-300 font-bold">MP ${unit.mp}/${unit.maxMp}</span> | ATK ${Math.round((unit.atk + unit.bonusAtk) * (unit.tempAtkMult || 1))} | DEF ${unit.def + unit.bonusDef}</p>
                         </div>
                     </div>
                     <button onclick="closeSkillPopup()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white cursor-pointer">
@@ -4205,14 +4953,15 @@
                     <p class="text-xs font-black text-miku mb-2">技を選択して攻撃（${unit.acted ? '※行動済み' : '行動可能'}）</p>
                     <div class="space-y-2 mb-3">
                         ${unit.skills.map((sk, sIdx) => {
-                            const mpNeed = sIdx === 1 ? (sk.mpCost || 0) : 0;
+                            const mpNeed = sIdx === 1 ? (sk.consumeAllMp ? 1 : (sk.mpCost || 0)) : 0;
                             const lackMp = unit.mp < mpNeed;
                             const disabled = unit.acted || lackMp;
+                            const mpBadgeText = sk.consumeAllMp ? `MP全消費 (現在${unit.mp})` : `必要MP: ${mpNeed}`;
                             return `
                                 <button ${disabled ? 'disabled' : `onclick="executeOnlinePlayerSkill(${partyIndex}, ${sIdx})"`} class="w-full text-left p-3 rounded-2xl border transition ${disabled ? 'bg-slate-900 border-slate-800 opacity-50 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-700 border-miku/40 cursor-pointer'}">
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="font-black text-sm text-white">${sk.name}</span>
-                                        ${sIdx === 1 ? `<span class="text-[11px] font-black px-2 py-0.5 rounded-full ${lackMp ? 'bg-rose-500/20 text-rose-300' : 'bg-indigo-500/25 text-indigo-300'}">必要MP: ${mpNeed}</span>` : `<span class="text-[10px] font-bold text-slate-400">消費MP: 0</span>`}
+                                        ${sIdx === 1 ? `<span class="text-[11px] font-black px-2 py-0.5 rounded-full ${lackMp ? 'bg-rose-500/20 text-rose-300' : 'bg-indigo-500/25 text-indigo-300'}">${mpBadgeText}</span>` : `<span class="text-[10px] font-bold text-slate-400">消費MP: 0</span>`}
                                     </div>
                                     <div class="text-xs text-slate-300 mt-0.5">${sk.desc}</div>
                                 </button>
@@ -4250,46 +4999,168 @@
         function executeOnlinePlayerSkill(partyIndex, skillIndex) {
             if (!onlineState || !onlineState.isMyTurn) return;
             const unit = onlineState.myParty[partyIndex];
-            if (!unit || unit.hp <= 0 || unit.acted) return;
+            if (!unit || unit.acted || unit.hp <= 0) return;
+
             const skill = unit.skills[skillIndex];
             if (!skill) return;
 
-            const mpNeed = skillIndex === 1 ? (skill.mpCost || 0) : 0;
+            const mpNeed = skillIndex === 1 ? (skill.consumeAllMp ? 1 : (skill.mpCost || 0)) : 0;
             if (unit.mp < mpNeed) {
                 showToast(`MPが足りません（必要MP: ${mpNeed} / 現在MP: ${unit.mp}）`);
                 return;
             }
-            if (mpNeed > 0) {
+            let spentMp = mpNeed;
+            if (skillIndex === 1 && skill.consumeAllMp) {
+                spentMp = unit.mp;
+                unit.mp = 0;
+            } else if (mpNeed > 0) {
                 unit.mp = Math.max(0, unit.mp - mpNeed);
             }
 
             closeSkillPopup();
             unit.acted = true;
 
-            const aliveEnemies = onlineState.enemyParty.filter(e => e.hp > 0);
+            const aliveEnemies = onlineState.enemyParty.filter(e => e && e.hp > 0);
             const target = aliveEnemies[0];
             let dealt = 0;
 
-            if (skill.type === 'random_fixed' && target) {
-                const minD = skill.minDamage || 10;
-                const maxD = skill.maxDamage || 80;
-                const roll = Math.floor(Math.random() * (maxD - minD + 1)) + minD;
-                target.hp = Math.max(0, target.hp - roll);
-                if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
-                applyEndureOrReviveUnit(target, pushOnlineLog);
+            if (skill.type === 'buff_party_all_stats_pct') {
+                const ratio = skill.ratio || 0.10;
+                onlineState.myParty.forEach(ally => {
+                    if (ally && ally.hp > 0) {
+                        const hpGain = Math.max(1, Math.round(ally.maxHp * ratio));
+                        ally.maxHp += hpGain;
+                        ally.hp += hpGain;
+                        ally.atk = Math.round(ally.atk * (1 + ratio));
+                        ally.def = Math.round(ally.def * (1 + ratio));
+                        ally.spd = Math.min(60, Math.round(ally.spd * (1 + ratio) + 1));
+                    }
+                });
+                playSfx('levelup');
+                pushOnlineLog(`🌌 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で味方全員の全ステータス10%アップ！`);
+            } else if (skill.type === 'restore_ally_mp') {
+                const gain = skill.mpGain || 3;
+                const candidates = onlineState.myParty.filter(p => p && p.hp > 0 && p.uid !== unit.uid && p.mp < p.maxMp);
+                const targetAlly = candidates[0] || onlineState.myParty.find(p => p && p.hp > 0 && p.uid !== unit.uid) || unit;
+                const actualMp = Math.min(targetAlly.maxMp - targetAlly.mp, gain);
+                targetAlly.mp += actualMp;
+                playSfx('heal');
+                pushOnlineLog(`✨ ${unit.creator.name} の「${skill.name}」で ${targetAlly.creator.name} のMP+${actualMp}回復！`);
+            } else if (skill.type === 'heal_front_flat') {
+                const rec = skill.heal || 30;
+                onlineState.myParty.slice(0, 2).forEach(f => {
+                    if (f && f.hp > 0) f.hp = Math.min(f.maxHp, f.hp + rec);
+                });
+                playSfx('heal');
+                pushOnlineLog(`🥤 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で前衛を${rec}回復！`);
+            } else if (skill.type === 'decay_heal_pct') {
+                const ratio = Math.max(0, (skill.startRatio || 0.20) - (unit.brainrotUses || 0) * (skill.stepDown || 0.05));
+                unit.brainrotUses = (unit.brainrotUses || 0) + 1;
+                const rec = Math.round(unit.maxHp * ratio);
+                unit.hp = Math.min(unit.maxHp, unit.hp + rec);
+                playSfx('heal');
+                pushOnlineLog(`🧠 ${unit.creator.name} の「${skill.name}」でHPを${Math.round(ratio * 100)}%（+${rec}）回復！`);
+            } else if (skill.type === 'buff_front_all_stats_pct') {
+                const ratio = skill.ratio || 0.15;
+                onlineState.myParty.slice(0, 2).forEach(f => {
+                    if (f && f.hp > 0) {
+                        const hpGain = Math.max(1, Math.round(f.maxHp * ratio));
+                        f.maxHp += hpGain;
+                        f.hp += hpGain;
+                        f.atk = Math.round(f.atk * (1 + ratio));
+                        f.def = Math.round(f.def * (1 + ratio));
+                        f.spd = Math.min(60, Math.round(f.spd * (1 + ratio) + 1));
+                    }
+                });
+                playSfx('levelup');
+                pushOnlineLog(`🎪 ${unit.creator.name} の「${skill.name}」で前衛全員の全ステータス15%アップ！`);
+            } else if (skill.type === 'fixed_brainwash' && target) {
+                const dmg = skill.fixedDamage || 40;
+                target.hp = Math.max(0, target.hp - dmg);
+                target.brainwashTurns = Math.max(target.brainwashTurns || 0, skill.turns || 3);
+                target.brainwashChance = skill.ffChance || 50;
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 85);
-                pushOnlineLog(`🎲 ${unit.creator.name} の「${skill.name}」で ${target.creator.name} に${roll}ダメージ！`);
-            } else if (skill.type === 'seal_skill' && target) {
-                target.skillSealedTurns = Math.max(target.skillSealedTurns || 0, skill.sealTurns || 2);
+                pushOnlineLog(`🌀 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で ${target.creator.name} に${dmg}ダメージ＆洗脳付与！`);
+            } else if (skill.type === 'multi_fixed' && target) {
+                const perHit = skill.damagePerHit || 44;
+                const hits = skill.hits || 2;
+                const totalDmg = perHit * hits;
+                target.hp = Math.max(0, target.hp - totalDmg);
+                if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                 playSfx('skill');
-                pushOnlineLog(`🚫 ${unit.creator.name} の「${skill.name}」（MP-${mpNeed}）で ${target.creator.name} のスキルを${skill.sealTurns || 2}ターン無効化！`);
+                setTimeout(() => playSfx('hit'), 85);
+                pushOnlineLog(`🌊 ${unit.creator.name} の「${skill.name}」で ${target.creator.name} に${perHit}×${hits}ダメージ（合計${totalDmg}）！`);
+            } else if (skill.type === 'aoe_multi_fixed') {
+                const eachTotal = (skill.damagePerHit || 10) * (skill.hits || 3);
+                aliveEnemies.forEach(en => {
+                    en.hp = Math.max(0, en.hp - eachTotal);
+                    dealt += eachTotal;
+                    applyEndureOrReviveUnit(en, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
+                });
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 85);
+                pushOnlineLog(`🔫 ${unit.creator.name} の「${skill.name}」で相手全体に合計${dealt}ダメージ！`);
+            } else if (skill.type === 'all_bet_doom') {
+                const ratio = skill.ratio || 0.80;
+                const hpGain = Math.max(1, Math.round(unit.maxHp * ratio));
+                unit.maxHp += hpGain;
+                unit.hp += hpGain;
+                unit.atk = Math.round(unit.atk * (1 + ratio));
+                unit.def = Math.round(unit.def * (1 + ratio));
+                unit.spd = Math.min(65, Math.round(unit.spd * (1 + ratio) + 2));
+                unit.doomCountdown = skill.doomTurns || 5;
+                playSfx('levelup');
+                pushOnlineLog(`💀 ${unit.creator.name} の「${skill.name}」（MP全消費:${spentMp}）で全ステータス80%アップ！（5ターン後に戦闘不能）`);
+            } else if (skill.type === 'random_fixed' && target) {
+                const minD = skill.minDamage || 10;
+                const maxD = skill.maxDamage || 80;
+                const dmg = Math.floor(Math.random() * (maxD - minD + 1)) + minD;
+                target.hp = Math.max(0, target.hp - dmg);
+                if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 85);
+                pushOnlineLog(`🎲 ${unit.creator.name} の「${skill.name}」で ${target.creator.name} にランダム${dmg}ダメージ！`);
+            } else if (skill.type === 'seal_skill' && target) {
+                const turns = skill.sealTurns || 2;
+                target.skillSealedTurns = Math.max(target.skillSealedTurns || 0, turns);
+                playSfx('skill');
+                pushOnlineLog(`🚫 ${unit.creator.name} の「${skill.name}」（MP-${mpNeed}）で ${target.creator.name} のスキルを${turns}ターン無効化！`);
+            } else if (skill.type === 'fixed_paralyze' && target) {
+                const dmg = skill.fixedDamage || 30;
+                target.hp = Math.max(0, target.hp - dmg);
+                target.paralyzeTurns = Math.max(target.paralyzeTurns || 0, skill.paralyzeTurns || 4);
+                if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 85);
+                pushOnlineLog(`⚡ ${unit.creator.name} の「${skill.name}」で ${target.creator.name} に${dmg}ダメージ＆麻痺状態（25%で攻撃不可）にした！`);
+            } else if (skill.type === 'weaken_atk_pct' && target) {
+                const pct = skill.pct || 0.10;
+                const pctLabel = Math.round(pct * 100);
+                const down = Math.max(1, Math.round(target.atk * pct));
+                target.atk = Math.max(1, target.atk - down);
+                playSfx('skill');
+                pushOnlineLog(`👢 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で ${target.creator.name} の攻撃力−${pctLabel}%（-${down}）！`);
+            } else if (skill.type === 'all_bet_boost') {
+                const ratio = skill.ratio || 0.80;
+                const hpGain = Math.max(1, Math.round(unit.maxHp * ratio));
+                unit.maxHp += hpGain;
+                unit.hp += hpGain;
+                unit.atk = Math.round(unit.atk * (1 + ratio));
+                unit.def = Math.round(unit.def * (1 + ratio));
+                unit.spd = Math.min(60, Math.round(unit.spd * (1 + ratio) + 2));
+                playSfx('levelup');
+                pushOnlineLog(`🎰 ${unit.creator.name} の「${skill.name}」（MP全消費:${spentMp}）でステータスが80%上昇！`);
             } else if (skill.type === 'fixed_stun' && target) {
                 const dmg = skill.fixedDamage || 30;
                 target.hp = Math.max(0, target.hp - dmg);
                 target.stunTurns = Math.max(target.stunTurns || 0, skill.stunTurns || 2);
                 if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
-                applyEndureOrReviveUnit(target, pushOnlineLog);
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 85);
                 pushOnlineLog(`⛓️ ${unit.creator.name} の「${skill.name}」（MP-${mpNeed}）で ${target.creator.name} に${dmg}ダメージ＆${skill.stunTurns || 2}ターン行動不能！`);
@@ -4303,8 +5174,8 @@
                 target.hp = Math.max(0, target.hp - dmg);
                 unit.hp = Math.max(0, unit.hp - rec);
                 if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
-                applyEndureOrReviveUnit(target, pushOnlineLog);
-                applyEndureOrReviveUnit(unit, pushOnlineLog);
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
+                applyEndureOrReviveUnit(unit, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 85);
                 pushOnlineLog(`💥 ${unit.creator.name} の「${skill.name}」で ${target.creator.name} に${dmg}ダメージ（自傷${rec}）！`);
@@ -4317,27 +5188,87 @@
                     msg += ` 自身も金縛りになった！`;
                 }
                 pushOnlineLog(msg);
+            } else if (skill.type === 'fixed_def_down' && target) {
+                const dmg = skill.fixedDamage || 35;
+                const down = skill.defDown || 1;
+                target.hp = Math.max(0, target.hp - dmg);
+                target.bonusDef = (target.bonusDef || 0) - down;
+                if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 85);
+                pushOnlineLog(`⚔️ ${unit.creator.name} の「${skill.name}」で ${target.creator.name} に${dmg}ダメージ＆防御力−${down}！`);
+            } else if (skill.type === 'def_down_only' && target) {
+                const down = skill.defDown || 3;
+                target.bonusDef = (target.bonusDef || 0) - down;
+                playSfx('skill');
+                pushOnlineLog(`🙏 ${unit.creator.name} の「${skill.name}」で ${target.creator.name} の防御力を−${down}下げた！`);
+            } else if (skill.type === 'debuff_immune') {
+                const turns = skill.turns || 8;
+                unit.debuffImmuneTurns = Math.max(unit.debuffImmuneTurns || 0, turns);
+                unit.stunTurns = 0;
+                unit.paralyzeTurns = 0;
+                unit.skillSealedTurns = 0;
+                playSfx('heal');
+                pushOnlineLog(`🛡️ ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）でデバフを${turns}ターン無効化！`);
+            } else if (skill.type === 'single_dot_pct' && target) {
+                const pct = skill.pct || 0.03;
+                const pctLabel = Math.round(pct * 100);
+                const dotLabel = skill.label || skill.name;
+                target.meltDotTurns = Math.max(target.meltDotTurns || 0, skill.turns || 4);
+                target.meltDotPct = pct;
+                target.meltDotLabel = dotLabel;
+                playSfx('skill');
+                pushOnlineLog(`💧 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で ${target.creator.name} を毎ターン${pctLabel}%削る！`);
+            } else if (skill.type === 'rewind_front_hp') {
+                onlineState.myParty.slice(0, 2).forEach(f => {
+                    if (f && f.hp > 0) {
+                        f.hp = Math.min(f.maxHp, Math.max(1, f.prevTurnHp || f.hp));
+                    }
+                });
+                playSfx('heal');
+                pushOnlineLog(`⏪ ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）！前衛のHPが1ターン前の状態に戻った！`);
+            } else if (skill.type === 'weaken_all_stats_pct' && target) {
+                const pct = skill.pct || 0.10;
+                const hpDown = Math.max(1, Math.round(target.maxHp * pct));
+                target.maxHp = Math.max(1, target.maxHp - hpDown);
+                target.hp = Math.min(target.maxHp, Math.max(1, target.hp - hpDown));
+                target.atk = Math.max(1, Math.round(target.atk * (1 - pct)));
+                target.def = Math.max(0, Math.round(target.def * (1 - pct)));
+                target.spd = Math.max(0, Math.round(target.spd * (1 - pct)));
+                playSfx('skill');
+                pushOnlineLog(`😛 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で ${target.creator.name} の全ステータスを10%ダウン！`);
             } else if (skill.type === 'fixed_attack' && target) {
                 const dmg = skill.fixedDamage || 35;
                 target.hp = Math.max(0, target.hp - dmg);
                 if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
-                applyEndureOrReviveUnit(target, pushOnlineLog);
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 85);
                 pushOnlineLog(`⚔️ ${unit.creator.name} の「${skill.name}」で ${target.creator.name} に${dmg}ダメージ！`);
+            } else if (skill.type === 'fixed_acc_down' && target) {
+                const dmg = skill.fixedDamage || 80;
+                const accDown = skill.accDown || 8;
+                target.hp = Math.max(0, target.hp - dmg);
+                target.accDown = (target.accDown || 0) + accDown;
+                if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
+                playSfx('skill');
+                setTimeout(() => playSfx('hit'), 85);
+                pushOnlineLog(`🕶️ ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で ${target.creator.name} の命中率を${accDown}%下げ、${dmg}ダメージ！`);
             } else if (skill.type === 'drunk_fixed_attack' && target) {
                 const dmg = skill.fixedDamage || 30;
                 const allies = onlineState.myParty.filter(p => p && p.hp > 0 && p.uid !== unit.uid);
                 if (allies.length > 0 && Math.random() * 100 < (skill.friendlyFireChance || 20)) {
                     const ally = allies[Math.floor(Math.random() * allies.length)];
                     ally.hp = Math.max(0, ally.hp - dmg);
-                    applyEndureOrReviveUnit(ally, pushOnlineLog);
+                    applyEndureOrReviveUnit(ally, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
                     playSfx('hit');
                     pushOnlineLog(`🍶 ${unit.creator.name} の「${skill.name}」！泥酔して味方の${ally.creator.name}に${dmg}ダメージ！`);
                 } else {
                     target.hp = Math.max(0, target.hp - dmg);
                     if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
-                    applyEndureOrReviveUnit(target, pushOnlineLog);
+                    applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                     playSfx('skill');
                     setTimeout(() => playSfx('hit'), 85);
                     pushOnlineLog(`🍶 ${unit.creator.name} の「${skill.name}」で ${target.creator.name} に${dmg}ダメージ！`);
@@ -4356,6 +5287,7 @@
                 pushOnlineLog(`🛡️ ${unit.creator.name} が「${skill.name}」（MP-${mpNeed}）で防御力+${gain}！`);
             } else if (skill.type === 'buff_all_stats_pct') {
                 const ratio = skill.ratio || 0.20;
+                const pctLabel = Math.round(ratio * 100);
                 const hpGain = Math.max(1, Math.round(unit.maxHp * ratio));
                 unit.maxHp += hpGain;
                 unit.hp += hpGain;
@@ -4363,14 +5295,14 @@
                 unit.def = Math.round(unit.def * (1 + ratio));
                 unit.spd = Math.min(50, Math.round(unit.spd * (1 + ratio) + 1));
                 playSfx('levelup');
-                pushOnlineLog(`⚡ ${unit.creator.name} が「${skill.name}」（MP-${mpNeed}）で全ステータス+20%！`);
+                pushOnlineLog(`⚡ ${unit.creator.name} が「${skill.name}」（MP-${mpNeed}）で全ステータス+${pctLabel}%！`);
             } else if (skill.type === 'aoe_fixed') {
                 const dmgEach = skill.fixedDamage || 30;
                 aliveEnemies.forEach(en => {
                     en.hp = Math.max(0, en.hp - dmgEach);
                     dealt += dmgEach;
                     if (unit.fireEnchanted && en.hp > 0) en.burnTurns = 4;
-                    applyEndureOrReviveUnit(en, pushOnlineLog);
+                    applyEndureOrReviveUnit(en, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                 });
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 85);
@@ -4379,7 +5311,7 @@
                 const rec = Math.max(1, Math.round(unit.maxHp * (skill.healRatio || 0.10)));
                 unit.hp = Math.min(unit.maxHp, unit.hp + rec);
                 playSfx('heal');
-                pushOnlineLog(`💤 ${unit.creator.name} が「${skill.name}」でHPを10%（+${rec}）回復！`);
+                pushOnlineLog(`💤 ${unit.creator.name} が「${skill.name}」でHPを${Math.round((skill.healRatio || 0.10) * 100)}%（+${rec}）回復！`);
             } else if (skill.type === 'buff_front_def_pct') {
                 onlineState.myParty.slice(0, 2).forEach(f => {
                     if (f && f.hp > 0) f.bonusDef += Math.max(1, Math.round((f.def + f.bonusDef) * 0.03));
@@ -4410,27 +5342,37 @@
                 pushOnlineLog(`${unit.creator.name} が「${skill.name}」で前衛を回復＆強化！`);
             } else if (skill.type === 'aoe') {
                 aliveEnemies.forEach(en => {
-                    const dmg = Math.max(1, Math.round((unit.atk + unit.bonusAtk + skill.power) - en.def));
+                    const effAtk = Math.round((unit.atk + unit.bonusAtk) * (unit.tempAtkMult || 1));
+                    const dmg = Math.max(1, Math.round((effAtk + skill.power) - Math.max(0, en.def + (en.bonusDef || 0))));
                     en.hp = Math.max(0, en.hp - dmg);
                     dealt += dmg;
-                    applyEndureOrReviveUnit(en, pushOnlineLog);
+                    applyEndureOrReviveUnit(en, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                 });
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 85);
                 pushOnlineLog(`${unit.creator.name} の「${skill.name}」で相手全体に合計${dealt}ダメージ！`);
             } else if (target) {
                 const hits = skill.type === 'multi' ? (skill.hits || 2) : 1;
+                const effAtk = Math.round((unit.atk + unit.bonusAtk) * (unit.tempAtkMult || 1));
                 for (let i = 0; i < hits; i++) {
                     if (target.hp <= 0) break;
-                    const dmg = Math.max(1, Math.round((unit.atk + unit.bonusAtk + skill.power) - target.def));
+                    const dmg = Math.max(1, Math.round((effAtk + skill.power) - Math.max(0, target.def + (target.bonusDef || 0))));
                     target.hp = Math.max(0, target.hp - dmg);
                     dealt += dmg;
                 }
                 if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
-                applyEndureOrReviveUnit(target, pushOnlineLog);
+                applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 85);
                 pushOnlineLog(`${unit.creator.name} の「${skill.name}」で ${target.creator.name} に${dealt}ダメージ！`);
+            }
+
+            const isOnlineOffensive = ['fixed_attack', 'aoe_fixed', 'multi_fixed', 'aoe_multi_fixed', 'fixed_brainwash', 'random_fixed', 'fixed_paralyze', 'fixed_stun', 'recoil_attack', 'fixed_def_down', 'drunk_fixed_attack', 'aoe', 'attack', 'multi', 'drain', 'pierce', 'weaken_atk'].includes(skill.type);
+            if (isOnlineOffensive && (unit.skillSealedTurns || 0) <= 0 && unit.passive && unit.passive.type === 'sin_stack_atk_pct') {
+                unit.sinStacks = (unit.sinStacks || 0) + 1;
+                const gain = Math.max(1, Math.round(unit.atk * (unit.passive.pct || 0.05)));
+                unit.bonusAtk += gain;
+                pushOnlineLog(`✝️【${unit.passive.name}】蓄積した罪（${unit.sinStacks}回）により${unit.creator.name}の攻撃力が5%（+${gain}）上がった！`);
             }
 
             if ((unit.skillSealedTurns || 0) <= 0 && unit.passive && unit.passive.type === 'reeducation_ff') {
@@ -4439,7 +5381,7 @@
                     const ally = allies[Math.floor(Math.random() * allies.length)];
                     const ffDmg = Math.max(1, Math.round((unit.atk + unit.bonusAtk) - (ally.def + ally.bonusDef)));
                     ally.hp = Math.max(0, ally.hp - ffDmg);
-                    applyEndureOrReviveUnit(ally, pushOnlineLog);
+                    applyEndureOrReviveUnit(ally, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
                     playSfx('hit');
                     pushOnlineLog(`💢【${unit.passive.name}】${unit.creator.name}が味方の${ally.creator.name}に${ffDmg}ダメージ！`);
                 }
@@ -4463,8 +5405,51 @@
             if (activeFront.length > 0 && activeFront.every(u => u.acted)) {
                 onlineState.myParty.forEach((u, idx) => {
                     if (!u || u.hp <= 0) return;
+                    if ((u.skillSealedTurns || 0) <= 0 && u.passive && u.passive.type === 'villain_hp_swap' && !u.pinchHealedUsed && u.hp <= u.maxHp * 0.5) {
+                        const backAllies = onlineState.myParty.slice(2, 4).filter(b => b && b.hp > 0);
+                        if (backAllies.length > 0) {
+                            u.pinchHealedUsed = true;
+                            const targetAlly = backAllies[Math.floor(Math.random() * backAllies.length)];
+                            const myOldHp = u.hp;
+                            const allyOldHp = targetAlly.hp;
+                            u.hp = Math.min(u.maxHp, Math.max(1, allyOldHp));
+                            targetAlly.hp = Math.min(targetAlly.maxHp, Math.max(1, myOldHp));
+                            playSfx('skill');
+                            pushOnlineLog(`🌹【${u.passive.name}】HP半減！${u.creator.name}と後衛の${targetAlly.creator.name}のHPを入れ替えた！`);
+                        }
+                    }
                     if ((u.skillSealedTurns || 0) <= 0 && u.passive) {
-                        if (u.passive.type === 'turn_end_atk') {
+                        if (u.passive.type === 'regen_pct') {
+                            const rec = Math.max(1, Math.round(u.maxHp * (u.passive.pct || 0.01)));
+                            u.hp = Math.min(u.maxHp, u.hp + rec);
+                        } else if (u.passive.type === 'front_regen_pct' && idx < 2) {
+                            const pct = u.passive.pct || 0.05;
+                            onlineState.myParty.slice(0, 2).forEach(f => {
+                                if (f && f.hp > 0) f.hp = Math.min(f.maxHp, f.hp + Math.max(1, Math.round(f.maxHp * pct)));
+                            });
+                        } else if (u.passive.type === 'front_party_heal_flat' && idx < 2) {
+                            onlineState.myParty.forEach(a => {
+                                if (a && a.hp > 0) a.hp = Math.min(a.maxHp, a.hp + (u.passive.heal || 3));
+                            });
+                        } else if (u.passive.type === 'turn_atk_pct') {
+                            u.bonusAtk += Math.max(1, Math.round(u.atk * (u.passive.pct || 0.05)));
+                        } else if (u.passive.type === 'sleepwalker_trade') {
+                            const hpLoss = Math.max(1, Math.round(u.maxHp * (u.passive.hpLossPct || 0.05)));
+                            u.hp = Math.max(0, u.hp - hpLoss);
+                            u.bonusAtk += Math.max(1, Math.round(u.atk * (u.passive.atkGainPct || 0.05)));
+                            applyEndureOrReviveUnit(u, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
+                        } else if (u.passive.type === 'gluttony_regen_slow') {
+                            u.hp = Math.min(u.maxHp, u.hp + Math.max(1, Math.round(u.maxHp * (u.passive.healPct || 0.10))));
+                            u.spd = Math.max(0, u.spd - (u.passive.spdDown || 1));
+                        } else if (u.passive.type === 'turn_all_stats_pct') {
+                            const pct = u.passive.pct || 0.01;
+                            const hpGain = Math.max(1, Math.round(u.maxHp * pct));
+                            u.maxHp += hpGain;
+                            u.hp += hpGain;
+                            u.atk += Math.max(1, Math.round(u.atk * pct));
+                            u.def += Math.max(1, Math.round(u.def * pct));
+                            u.spd = Math.min(60, u.spd + 1);
+                        } else if (u.passive.type === 'turn_end_atk') {
                             u.bonusAtk += 1;
                         } else if (u.passive.type === 'callboy_drunk') {
                             if (Math.random() * 100 < (u.passive.healChance || 20)) {
@@ -4475,19 +5460,33 @@
                             if (allies.length > 0 && Math.random() * 100 < (u.passive.ffChance || 30)) {
                                 const ally = allies[Math.floor(Math.random() * allies.length)];
                                 ally.hp = Math.max(0, ally.hp - (u.passive.ffDamage || 20));
-                                applyEndureOrReviveUnit(ally, pushOnlineLog);
+                                applyEndureOrReviveUnit(ally, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
                             }
                         } else if (u.passive.type === 'front_mp_regen') {
                             onlineState.myParty.slice(0, 2).forEach(f => {
                                 if (f && f.hp > 0) f.mp = Math.min(f.maxMp, f.mp + (u.passive.mpGain || 1));
                             });
                         } else if (u.passive.type === 'front_enemy_hp_drain_pct' && idx < 2) {
+                            const pct = u.passive.pct || 0.01;
                             onlineState.enemyParty.forEach(en => {
                                 if (en && en.hp > 0) {
-                                    en.hp = Math.max(0, en.hp - Math.max(1, Math.round(en.maxHp * 0.01)));
-                                    applyEndureOrReviveUnit(en, pushOnlineLog);
+                                    en.hp = Math.max(0, en.hp - Math.max(1, Math.round(en.maxHp * pct)));
+                                    applyEndureOrReviveUnit(en, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                                 }
                             });
+                        }
+                    }
+                    if (u.doomerActive && u.hp > 0) {
+                        u.hp = Math.max(0, u.hp - Math.max(1, Math.round(u.maxHp * 0.05)));
+                        applyEndureOrReviveUnit(u, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
+                    }
+                    if (u.doomCountdown > 0 && u.hp > 0) {
+                        u.doomCountdown -= 1;
+                        if (u.doomCountdown <= 0) {
+                            u.hp = 0;
+                            u.endureUsed = true;
+                            u.revivedUsed = true;
+                            pushOnlineLog(`💀 ${u.creator.name} は5ターン経過し力尽きた…！`);
                         }
                     }
                     if (idx >= 2) {
@@ -4500,19 +5499,31 @@
                         const bd = Math.max(1, Math.round(en.maxHp * 0.01));
                         en.hp = Math.max(0, en.hp - bd);
                         en.burnTurns -= 1;
-                        applyEndureOrReviveUnit(en, pushOnlineLog);
+                        applyEndureOrReviveUnit(en, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                         pushOnlineLog(`🔥 火傷で相手 ${en.creator.name} に${bd}ダメージ！`);
                     }
                     if (en && en.hp > 0 && en.decDotTurns > 0) {
                         const dd = Math.max(1, Math.round(en.maxHp * (en.decDotPct || 0.03)));
                         en.hp = Math.max(0, en.hp - dd);
                         en.decDotTurns -= 1;
-                        applyEndureOrReviveUnit(en, pushOnlineLog);
+                        applyEndureOrReviveUnit(en, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                         pushOnlineLog(`🌧️ 雨で相手 ${en.creator.name} に${dd}ダメージ！`);
+                    }
+                    if (en && en.hp > 0 && en.meltDotTurns > 0) {
+                        const dotPct = en.meltDotPct || 0.03;
+                        const md = Math.max(1, Math.round(en.maxHp * dotPct));
+                        en.hp = Math.max(0, en.hp - md);
+                        en.meltDotTurns -= 1;
+                        applyEndureOrReviveUnit(en, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
+                        pushOnlineLog(`💧 ${en.meltDotLabel || 'メルト'}で相手 ${en.creator.name} に${md}ダメージ！`);
                     }
                 });
                 if (onlineState.enemyParty.every(e => e.hp <= 0)) {
                     finishOnlineMatch(true);
+                    return;
+                }
+                if (onlineState.myParty.every(u => !u || u.hp <= 0)) {
+                    finishOnlineMatch(false);
                     return;
                 }
                 onlineState.isMyTurn = false;
@@ -4538,6 +5549,9 @@
             myTarget.hp = Math.max(0, myTarget.hp - dmg);
             playSfx('hit');
             pushOnlineLog(`相手の ${oppUnit.creator.name} が「${sk ? sk.name : '攻撃'}」で ${myTarget.creator.name} に${dmg}ダメージ！`);
+            if (myTarget.hp <= 0) {
+                applyEndureOrReviveUnit(myTarget, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
+            }
 
             if (onlineState.myParty.every(u => !u || u.hp <= 0)) {
                 finishOnlineMatch(false);
@@ -4548,6 +5562,32 @@
             onlineState.isMyTurn = true;
             onlineState.myParty.forEach(u => {
                 if (!u) return;
+                u.prevTurnHp = u.hp;
+                if (u.debuffImmuneTurns > 0) u.debuffImmuneTurns -= 1;
+                if (u.tempAtkMultTurns > 0) {
+                    u.tempAtkMultTurns -= 1;
+                    if (u.tempAtkMultTurns <= 0) u.tempAtkMult = 1;
+                }
+                if (u.passive && u.passive.type === 'coinflip_all_stats' && (u.skillSealedTurns || 0) <= 0) {
+                    const ratio = u.passive.ratio || 0.50;
+                    if (Math.random() < 0.5) {
+                        const hpGain = Math.max(1, Math.round(u.maxHp * ratio));
+                        u.maxHp += hpGain;
+                        u.hp += hpGain;
+                        u.atk = Math.max(1, Math.round(u.atk * (1 + ratio)));
+                        u.def = Math.max(0, Math.round(u.def * (1 + ratio)));
+                        u.spd = Math.min(65, Math.max(0, Math.round(u.spd * (1 + ratio) + 1)));
+                        pushOnlineLog(`🎲【${u.passive.name}】天国！${u.creator.name}の全ステータスが50%アップ！`);
+                    } else {
+                        const hpLoss = Math.max(1, Math.round(u.maxHp * ratio));
+                        u.maxHp = Math.max(1, u.maxHp - hpLoss);
+                        u.hp = Math.min(u.maxHp, Math.max(1, u.hp - hpLoss));
+                        u.atk = Math.max(1, Math.round(u.atk * (1 - ratio)));
+                        u.def = Math.max(0, Math.round(u.def * (1 - ratio)));
+                        u.spd = Math.max(0, Math.round(u.spd * (1 - ratio)));
+                        pushOnlineLog(`🎲【${u.passive.name}】地獄！${u.creator.name}の全ステータスが50%ダウン！`);
+                    }
+                }
                 if (u.stunTurns > 0) {
                     u.acted = true;
                     u.stunTurns -= 1;
@@ -4570,21 +5610,74 @@
                     opp.stunTurns -= 1;
                     return;
                 }
+                if (opp.paralyzeTurns > 0) {
+                    opp.paralyzeTurns -= 1;
+                    if (Math.random() < 0.25) {
+                        pushOnlineLog(`⚡ 相手の ${opp.creator.name} は麻痺して攻撃できない！`);
+                        return;
+                    }
+                }
+                if (opp.brainwashTurns > 0) {
+                    opp.brainwashTurns -= 1;
+                    if (Math.random() * 100 < (opp.brainwashChance || 50)) {
+                        const others = onlineState.enemyParty.filter(e => e && e.hp > 0 && e.uid !== opp.uid);
+                        const allyOpp = others[0] || opp;
+                        const bwDmg = Math.max(1, Math.round((opp.atk + 25) - (allyOpp.def + (allyOpp.bonusDef || 0))));
+                        allyOpp.hp = Math.max(0, allyOpp.hp - bwDmg);
+                        applyEndureOrReviveUnit(allyOpp, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
+                        playSfx('hit');
+                        pushOnlineLog(`🌀【メズマライザー洗脳】相手の ${opp.creator.name} が味方の ${allyOpp.creator.name} に${bwDmg}ダメージ！`);
+                        return;
+                    }
+                }
                 const frontMe = onlineState.myParty.slice(0, 2).filter(u => u && u.hp > 0);
                 const target = frontMe[Math.floor(Math.random() * frontMe.length)] || aliveMe[0];
                 if (!target) return;
-                if (Math.random() * 100 < target.spd) {
+                const targetPassiveActive = (target.skillSealedTurns || 0) <= 0;
+                const effectiveEvade = Math.min(90, target.spd + (opp.accDown || 0));
+                if (targetPassiveActive && target.passive && target.passive.type === 'dissociate_nullify' && Math.random() * 100 < (target.passive.chance || 10)) {
                     playSfx('dodge');
-                    pushOnlineLog(`${target.creator.name} が ${opp.creator.name} の攻撃を回避！`);
+                    pushOnlineLog(`🐙【${target.passive.name}】${target.creator.name}が乖離して攻撃を無効化！`);
+                } else if (targetPassiveActive && target.passive && target.passive.type === 'clone_evade' && Math.random() * 100 < (target.passive.chance || 30)) {
+                    playSfx('dodge');
+                    pushOnlineLog(`🚃【${target.passive.name}】${target.creator.name}は分身しており攻撃が当たらなかった！`);
+                } else if (Math.random() * 100 < effectiveEvade) {
+                    playSfx('dodge');
+                    pushOnlineLog(`${target.creator.name} が ${opp.creator.name} の攻撃を回避！（回避率 ${effectiveEvade}%）`);
                 } else {
                     const dmg = Math.max(1, Math.round((opp.atk + 28) - (target.def + target.bonusDef)));
                     target.hp = Math.max(0, target.hp - dmg);
-                    applyEndureOrReviveUnit(target, pushOnlineLog);
                     playSfx('hit');
                     pushOnlineLog(`相手の ${opp.creator.name} の攻撃！${target.creator.name} に${dmg}ダメージ`);
+                    if (targetPassiveActive && target.passive && target.passive.type === 'counter_double' && Math.random() * 100 < (target.passive.chance || 20)) {
+                        const counterDmg = dmg * 2;
+                        opp.hp = Math.max(0, opp.hp - counterDmg);
+                        applyEndureOrReviveUnit(opp, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
+                        playSfx('skill');
+                        pushOnlineLog(`⚡【${target.passive.name}】${target.creator.name}が相手に倍の${counterDmg}ダメージを返した！`);
+                    }
+                    if (target.hp <= 0) {
+                        applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
+                    } else if ((target.skillSealedTurns || 0) <= 0 && target.passive && target.passive.type === 'villain_hp_swap' && !target.pinchHealedUsed && target.hp <= target.maxHp * 0.5) {
+                        const backAllies = onlineState.myParty.slice(2, 4).filter(b => b && b.hp > 0);
+                        if (backAllies.length > 0) {
+                            target.pinchHealedUsed = true;
+                            const targetAlly = backAllies[Math.floor(Math.random() * backAllies.length)];
+                            const myOldHp = target.hp;
+                            const allyOldHp = targetAlly.hp;
+                            target.hp = Math.min(target.maxHp, Math.max(1, allyOldHp));
+                            targetAlly.hp = Math.min(targetAlly.maxHp, Math.max(1, myOldHp));
+                            playSfx('skill');
+                            pushOnlineLog(`🌹【${target.passive.name}】HP半減！${target.creator.name}と後衛の${targetAlly.creator.name}のHPを入れ替えた！`);
+                        }
+                    }
                 }
             });
 
+            if (onlineState.enemyParty.every(e => !e || e.hp <= 0)) {
+                finishOnlineMatch(true);
+                return;
+            }
             if (onlineState.myParty.every(u => !u || u.hp <= 0)) {
                 finishOnlineMatch(false);
                 return;
@@ -4594,9 +5687,53 @@
             onlineState.isMyTurn = true;
             onlineState.myParty.forEach(u => {
                 if (!u) return;
+                u.prevTurnHp = u.hp;
+                if (u.debuffImmuneTurns > 0) u.debuffImmuneTurns -= 1;
+                if (u.tempAtkMultTurns > 0) {
+                    u.tempAtkMultTurns -= 1;
+                    if (u.tempAtkMultTurns <= 0) u.tempAtkMult = 1;
+                }
+                if (u.passive && u.passive.type === 'coinflip_all_stats' && (u.skillSealedTurns || 0) <= 0) {
+                    const ratio = u.passive.ratio || 0.50;
+                    if (Math.random() < 0.5) {
+                        const hpGain = Math.max(1, Math.round(u.maxHp * ratio));
+                        u.maxHp += hpGain;
+                        u.hp += hpGain;
+                        u.atk = Math.max(1, Math.round(u.atk * (1 + ratio)));
+                        u.def = Math.max(0, Math.round(u.def * (1 + ratio)));
+                        u.spd = Math.min(65, Math.max(0, Math.round(u.spd * (1 + ratio) + 1)));
+                        pushOnlineLog(`🎲【${u.passive.name}】天国！${u.creator.name}の全ステータスが50%アップ！`);
+                    } else {
+                        const hpLoss = Math.max(1, Math.round(u.maxHp * ratio));
+                        u.maxHp = Math.max(1, u.maxHp - hpLoss);
+                        u.hp = Math.min(u.maxHp, Math.max(1, u.hp - hpLoss));
+                        u.atk = Math.max(1, Math.round(u.atk * (1 - ratio)));
+                        u.def = Math.max(0, Math.round(u.def * (1 - ratio)));
+                        u.spd = Math.max(0, Math.round(u.spd * (1 - ratio)));
+                        pushOnlineLog(`🎲【${u.passive.name}】地獄！${u.creator.name}の全ステータスが50%ダウン！`);
+                    }
+                }
                 if (u.stunTurns > 0) {
-                    u.acted = true;
-                    u.stunTurns -= 1;
+                    if (u.debuffImmuneTurns > 0) {
+                        u.stunTurns = 0;
+                        u.acted = false;
+                    } else {
+                        u.acted = true;
+                        u.stunTurns -= 1;
+                    }
+                } else if (u.paralyzeTurns > 0) {
+                    if (u.debuffImmuneTurns > 0) {
+                        u.paralyzeTurns = 0;
+                        u.acted = false;
+                    } else {
+                        u.paralyzeTurns -= 1;
+                        if (Math.random() < 0.25) {
+                            u.acted = true;
+                            pushOnlineLog(`⚡ ${u.creator.name} は麻痺して攻撃できない！`);
+                        } else {
+                            u.acted = false;
+                        }
+                    }
                 } else {
                     u.acted = false;
                 }
@@ -4674,8 +5811,14 @@
                 const dead = u.hp <= 0;
                 const badges = [
                     u.fireEnchanted ? '🔥火付与' : '',
+                    u.doomerActive ? '🌃幻覚2倍' : '',
+                    u.sinStacks > 0 ? `✝️罪×${u.sinStacks}` : '',
+                    u.doomCountdown > 0 ? `💀あと${u.doomCountdown}T` : '',
+                    u.paralyzeTurns > 0 ? '⚡麻痺' : '',
                     u.stunTurns > 0 ? '🌀金縛り' : '',
-                    u.skillSealedTurns > 0 ? '🚫スキル無効' : ''
+                    u.skillSealedTurns > 0 ? '🚫スキル無効' : '',
+                    u.debuffImmuneTurns > 0 ? `🛡️デバフ無効(${u.debuffImmuneTurns})` : '',
+                    (u.tempAtkMult || 1) > 1 ? '🔥ATK1.5倍' : ''
                 ].filter(Boolean).join(' ');
 
                 return `

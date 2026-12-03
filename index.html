@@ -851,11 +851,11 @@
                 color: "#0d9488",
                 accent: "#cbd5e1",
                 motif: "yukisan_watercolor",
-                tag: "繊細で美しい電子音とエモーショナルな歌声",
+                tag: "神山羊のボカロ名義",
                 youtube_query: "有機酸",
                 niconico_query: "有機酸",
                 twitter_handle: "Yuki_Jouet",
-                representative_songs: ["カトラリー", "quiet room", "lili."]
+                representative_songs: ["カトラリー", "quiet room", "lili"]
             },
             {
                 id: "p_043",
@@ -1215,7 +1215,7 @@
                 youtube_query: "東京真中",
                 niconico_query: "東京真中",
                 twitter_handle: "tokyo_manaka",
-                representative_songs: ["ブレインロット", "ドゥーマー", "フォーモ"]
+                representative_songs: ["ブレインロット", "フォーモ", "プアプア"]
             },
             {
                 id: "p_051",
@@ -1235,11 +1235,11 @@
                 color: "#e11d48",
                 accent: "#38bdf8",
                 motif: "kanade_doodle",
-                tag: "映像まで手がける実写系ボカロp",
+                tag: "hyper popで音割れが特徴的な実写系ボカロ",
                 youtube_query: "奏 ボカロ",
                 niconico_query: "奏",
                 twitter_handle: "kanade_vocalo",
-                representative_songs: ["再現.leaper", "sch6ss", "ツァイトガイスト"]
+                representative_songs: ["データスモッグの最中で", "再現.leaper", "ツァイトガイスト"]
             },
             {
                 id: "p_053",
@@ -1645,6 +1645,22 @@
                 skills: [
                     { name: "修羅薔薇", type: "fixed_attack", fixedDamage: 55, desc: "修羅場と化し、相手に55ダメージ" },
                     { name: "オノマトペテン師", mpCost: 3, type: "buff_all_stats_pct", ratio: 0.20, desc: "オノマトペで全ステータスが20%アップ（必要MP:3）" }
+                ]
+            },
+            p_041: {
+                hp: 154, mp: 12, atk: 42, def: 16, spd: 6,
+                passive: { name: "lili.", desc: "「このまま君になれたらいいのにな」HPが10％以下になると、指定した相手のHPの状態にすることができる", type: "lili_copy_enemy_hp", thresholdRatio: 0.10 },
+                skills: [
+                    { name: "メロンソーダ", type: "heal_front_pct", healRatio: 0.20, desc: "前衛味方全員にHP 20%回復" },
+                    { name: "カトラリー", mpCost: 3, type: "buff_ally_def_pct", defPct: 0.50, desc: "「藍色になるこの身」→味方を1人指定して防御力50%上げる（必要MP:3）" }
+                ]
+            },
+            p_052: {
+                hp: 156, mp: 12, atk: 46, def: 14, spd: 7,
+                passive: { name: "走馬灯さえスキップ", desc: "「走馬灯さえスキップ」し、最初のターンだけ2ターン連続で行動出来る。", type: "first_turn_double_action" },
+                skills: [
+                    { name: "ツァイトガイスト", type: "fixed_attack", fixedDamage: 48, desc: "目に映らないな injury で相手の防御を無視して48与える(単体)" },
+                    { name: "再現.leaper", mpCost: 6, type: "heal_pct", healRatio: 0.40, desc: "数万回再試行し、自身のHPの40%を回復（必要MP:6）" }
                 ]
             }
         };
@@ -3471,7 +3487,8 @@
                     doomCountdown: 0,
                     pinchHealedUsed: false,
                     revivedUsed: false,
-                    endureUsed: false
+                    endureUsed: false,
+                    extraActionsLeft: 0
                 };
             });
 
@@ -3530,6 +3547,12 @@
             battleState.party.forEach(u => {
                 if (u.hp <= 0) return;
                 u.prevTurnHp = u.hp;
+                if (battleState.turn === 1 && u.passive && u.passive.type === 'first_turn_double_action' && (u.skillSealedTurns || 0) <= 0) {
+                    u.extraActionsLeft = 1;
+                    pushBattleLog(`⏩【${u.passive.name}】${u.creator.name}は最初のターンだけ2回連続で行動できる！`);
+                } else {
+                    u.extraActionsLeft = 0;
+                }
                 if (u.debuffImmuneTurns > 0) {
                     u.debuffImmuneTurns -= 1;
                 }
@@ -3751,6 +3774,19 @@
                     }
                 }
 
+                if (u.passive && u.passive.type === 'lili_copy_enemy_hp' && !u.pinchHealedUsed) {
+                    if (u.hp <= u.maxHp * (u.passive.thresholdRatio || 0.10)) {
+                        const aliveEnemies = getAliveEnemies();
+                        if (aliveEnemies.length > 0) {
+                            const targetEn = aliveEnemies.reduce((best, cur) => (cur.hp > best.hp ? cur : best), aliveEnemies[0]);
+                            u.pinchHealedUsed = true;
+                            u.hp = Math.min(u.maxHp, Math.max(1, targetEn.hp));
+                            playSfx('heal');
+                            pushBattleLog(`🫧【${u.passive.name}】このまま君になれたらいいのにな…${u.creator.name}のHPが10%以下になり、${targetEn.name}と同じHP状態（HP ${u.hp}）になった！`);
+                        }
+                    }
+                }
+
                 if (u.passive && u.passive.type === 'enemy_half_hp_all_up' && !u.allStatsBoosted && anyEnemyHalfHp) {
                     u.allStatsBoosted = true;
                     const ratio = u.passive.ratio || 0.10;
@@ -3915,7 +3951,13 @@
             }
 
             closeSkillPopup();
-            unit.acted = true;
+            if ((unit.extraActionsLeft || 0) > 0) {
+                unit.extraActionsLeft -= 1;
+                unit.acted = false;
+                pushBattleLog(`⏩【走馬灯さえスキップ】${unit.creator.name}は続けてもう1回行動できる！`);
+            } else {
+                unit.acted = true;
+            }
 
             const aliveEnemies = getAliveEnemies();
             const primaryEnemy = aliveEnemies[0];
@@ -3959,6 +4001,24 @@
                 });
                 playSfx('heal');
                 pushBattleLog(`🥤 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で前衛を${rec}回復！`);
+            } else if (skill.type === 'heal_front_pct') {
+                const ratio = skill.healRatio || 0.20;
+                battleState.party.slice(0, 2).forEach(f => {
+                    if (f && f.hp > 0) {
+                        const rec = Math.max(1, Math.round(f.maxHp * ratio));
+                        f.hp = Math.min(f.maxHp, f.hp + rec);
+                    }
+                });
+                playSfx('heal');
+                pushBattleLog(`🍈 ${unit.creator.name} の「${skill.name}」で前衛味方全員のHPを${Math.round(ratio * 100)}%回復！`);
+            } else if (skill.type === 'buff_ally_def_pct') {
+                const pct = skill.defPct || 0.50;
+                const aliveAllies = getAliveParty();
+                const targetAlly = aliveAllies.find(a => a.uid !== unit.uid) || unit;
+                const gain = Math.max(1, Math.round((targetAlly.def + targetAlly.bonusDef) * pct));
+                targetAlly.bonusDef += gain;
+                playSfx('heal');
+                pushBattleLog(`🍴 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）！${targetAlly.creator.name}の防御力が50%（+${gain}）アップ！`);
             } else if (skill.type === 'decay_heal_pct') {
                 const ratio = Math.max(0, (skill.startRatio || 0.20) - (unit.brainrotUses || 0) * (skill.stepDown || 0.05));
                 unit.brainrotUses = (unit.brainrotUses || 0) + 1;
@@ -4967,7 +5027,8 @@
                 doomCountdown: 0,
                 pinchHealedUsed: false,
                 revivedUsed: false,
-                endureUsed: false
+                endureUsed: false,
+                extraActionsLeft: 0
             };
         }
 
@@ -5301,7 +5362,13 @@
             }
 
             closeSkillPopup();
-            unit.acted = true;
+            if ((unit.extraActionsLeft || 0) > 0) {
+                unit.extraActionsLeft -= 1;
+                unit.acted = false;
+                pushOnlineLog(`⏩【走馬灯さえスキップ】${unit.creator.name}は続けてもう1回行動できる！`);
+            } else {
+                unit.acted = true;
+            }
 
             const aliveEnemies = onlineState.enemyParty.filter(e => e && e.hp > 0);
             const target = aliveEnemies[0];
@@ -5336,6 +5403,24 @@
                 });
                 playSfx('heal');
                 pushOnlineLog(`🥤 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で前衛を${rec}回復！`);
+            } else if (skill.type === 'heal_front_pct') {
+                const ratio = skill.healRatio || 0.20;
+                onlineState.myParty.slice(0, 2).forEach(f => {
+                    if (f && f.hp > 0) {
+                        const rec = Math.max(1, Math.round(f.maxHp * ratio));
+                        f.hp = Math.min(f.maxHp, f.hp + rec);
+                    }
+                });
+                playSfx('heal');
+                pushOnlineLog(`🍈 ${unit.creator.name} の「${skill.name}」で前衛味方全員のHPを${Math.round(ratio * 100)}%回復！`);
+            } else if (skill.type === 'buff_ally_def_pct') {
+                const pct = skill.defPct || 0.50;
+                const aliveAllies = onlineState.myParty.filter(a => a && a.hp > 0);
+                const targetAlly = aliveAllies.find(a => a.uid !== unit.uid) || unit;
+                const gain = Math.max(1, Math.round((targetAlly.def + targetAlly.bonusDef) * pct));
+                targetAlly.bonusDef += gain;
+                playSfx('heal');
+                pushOnlineLog(`🍴 ${unit.creator.name} の「${skill.name}」（MP-${spentMp}）で ${targetAlly.creator.name} の防御力が50%（+${gain}）アップ！`);
             } else if (skill.type === 'decay_heal_pct') {
                 const ratio = Math.max(0, (skill.startRatio || 0.20) - (unit.brainrotUses || 0) * (skill.stepDown || 0.05));
                 unit.brainrotUses = (unit.brainrotUses || 0) + 1;
@@ -5963,6 +6048,15 @@
                     }
                     if (target.hp <= 0) {
                         applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
+                    } else if ((target.skillSealedTurns || 0) <= 0 && target.passive && target.passive.type === 'lili_copy_enemy_hp' && !target.pinchHealedUsed && target.hp <= target.maxHp * (target.passive.thresholdRatio || 0.10)) {
+                        const aliveOpps = onlineState.enemyParty.filter(e => e && e.hp > 0);
+                        if (aliveOpps.length > 0) {
+                            const targetEn = aliveOpps.reduce((best, cur) => (cur.hp > best.hp ? cur : best), aliveOpps[0]);
+                            target.pinchHealedUsed = true;
+                            target.hp = Math.min(target.maxHp, Math.max(1, targetEn.hp));
+                            playSfx('heal');
+                            pushOnlineLog(`🫧【${target.passive.name}】HP10%以下になり、${targetEn.creator.name}と同じHP状態（HP ${target.hp}）になった！`);
+                        }
                     } else if ((target.skillSealedTurns || 0) <= 0 && target.passive && target.passive.type === 'villain_hp_swap' && !target.pinchHealedUsed && target.hp <= target.maxHp * 0.5) {
                         const backAllies = onlineState.myParty.slice(2, 4).filter(b => b && b.hp > 0);
                         if (backAllies.length > 0) {
@@ -5994,6 +6088,7 @@
             onlineState.myParty.forEach(u => {
                 if (!u) return;
                 u.prevTurnHp = u.hp;
+                u.extraActionsLeft = 0;
                 if (u.debuffImmuneTurns > 0) u.debuffImmuneTurns -= 1;
                 if (u.tempAtkMultTurns > 0) {
                     u.tempAtkMultTurns -= 1;

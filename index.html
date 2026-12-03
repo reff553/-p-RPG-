@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
@@ -83,6 +83,63 @@
         }
         .animate-hit {
             animation: shakeHit 0.3s ease-in-out;
+        }
+
+        /* ダメージ・回復時の画像点滅＆数値フロート演出 */
+        @keyframes flashDamageImg {
+            0%, 100% { filter: none; box-shadow: none; }
+            25%, 75% {
+                filter: brightness(1.3) sepia(1) hue-rotate(-50deg) saturate(5);
+                box-shadow: 0 0 18px rgba(244, 63, 94, 0.95);
+            }
+            50% {
+                filter: brightness(0.95) sepia(0.8) hue-rotate(-50deg) saturate(4);
+            }
+        }
+        .fx-flash-damage {
+            animation: flashDamageImg 0.38s ease-in-out;
+        }
+
+        @keyframes flashHealImg {
+            0%, 100% { filter: none; box-shadow: none; }
+            25%, 75% {
+                filter: brightness(1.35) sepia(1) hue-rotate(85deg) saturate(4.5);
+                box-shadow: 0 0 18px rgba(74, 222, 128, 0.95);
+            }
+            50% {
+                filter: brightness(1.05) sepia(0.7) hue-rotate(85deg) saturate(3.5);
+            }
+        }
+        .fx-flash-heal {
+            animation: flashHealImg 0.38s ease-in-out;
+        }
+
+        @keyframes floatCombatNum {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 6px) scale(0.85);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -2px) scale(1.08);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -28px) scale(0.98);
+            }
+        }
+        .fx-floating-number {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 40;
+            font-weight: 900;
+            line-height: 1;
+            white-space: nowrap;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 2px #000;
+            animation: floatCombatNum 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
     </style>
 </head>
@@ -1854,6 +1911,99 @@
         let onlineChannel = null;
         let onlineState = null;
         let onlinePollTimer = null;
+
+        /**
+         * ダメージ・回復時のキャラクター視覚演出キュー＆再生処理
+         * （HP変動や戦闘計算には一切干渉せず、画面上の該当ユニット位置にエフェクトのみ表示）
+         */
+        let pendingBattleFx = [];
+        let unitFxTimers = new Map();
+
+        function captureBattleHpSnapshot() {
+            const snap = new Map();
+            if (battleState) {
+                (battleState.party || []).forEach(u => {
+                    if (u && u.uid) snap.set(u.uid, u.hp);
+                });
+                (battleState.enemies || []).forEach(e => {
+                    if (e && e.uid) snap.set(e.uid, e.hp);
+                });
+            }
+            if (onlineState) {
+                (onlineState.myParty || []).forEach(u => {
+                    if (u && u.uid) snap.set(u.uid, u.hp);
+                });
+                (onlineState.enemyParty || []).forEach(e => {
+                    if (e && e.uid) snap.set(e.uid, e.hp);
+                });
+            }
+            return snap;
+        }
+
+        function queueCombatFx(uid, delta, delayMs = 0) {
+            if (!uid || !delta) return;
+            pendingBattleFx.push({ uid, delta, delayMs });
+        }
+
+        function diffAndQueueBattleFx(beforeSnap, delayOffset = 0) {
+            if (!beforeSnap) return;
+            const afterSnap = captureBattleHpSnapshot();
+            afterSnap.forEach((newHp, uid) => {
+                if (!beforeSnap.has(uid)) return;
+                const oldHp = beforeSnap.get(uid);
+                const diff = newHp - oldHp;
+                if (diff !== 0) {
+                    queueCombatFx(uid, diff, delayOffset);
+                }
+            });
+        }
+
+        function playSingleUnitFx(uid, delta, delayMs = 0) {
+            setTimeout(() => {
+                const escapedUid = (window.CSS && CSS.escape) ? CSS.escape(uid) : uid.replace(/"/g, '\\"');
+                const cardEl = document.querySelector(`[data-battle-uid="${escapedUid}"]`);
+                if (!cardEl) return;
+
+                const imgEl = cardEl.querySelector('.battle-unit-illus');
+                const isHeal = delta > 0;
+
+                if (imgEl) {
+                    imgEl.classList.remove('fx-flash-damage', 'fx-flash-heal');
+                    void imgEl.offsetWidth;
+                    imgEl.classList.add(isHeal ? 'fx-flash-heal' : 'fx-flash-damage');
+
+                    const prevTimer = unitFxTimers.get(uid);
+                    if (prevTimer) clearTimeout(prevTimer);
+                    const timer = setTimeout(() => {
+                        imgEl.classList.remove('fx-flash-damage', 'fx-flash-heal');
+                        unitFxTimers.delete(uid);
+                    }, 400);
+                    unitFxTimers.set(uid, timer);
+                }
+
+                const numEl = document.createElement('div');
+                numEl.className = `fx-floating-number text-sm sm:text-base ${isHeal ? 'text-emerald-300' : 'text-rose-400'}`;
+                numEl.textContent = isHeal ? `+${delta}` : `${delta}`;
+                cardEl.appendChild(numEl);
+
+                setTimeout(() => {
+                    if (numEl && numEl.parentNode) {
+                        numEl.parentNode.removeChild(numEl);
+                    }
+                }, 880);
+            }, Math.max(0, delayMs));
+        }
+
+        function flushPendingBattleFx() {
+            if (pendingBattleFx.length === 0) return;
+            const batch = pendingBattleFx.splice(0, pendingBattleFx.length);
+            const perUnitCount = new Map();
+            batch.forEach(item => {
+                const idx = perUnitCount.get(item.uid) || 0;
+                perUnitCount.set(item.uid, idx + 1);
+                playSingleUnitFx(item.uid, item.delta, item.delayMs + idx * 140);
+            });
+        }
 
         window.onload = function() {
             // 万が一HTMLが重複連結されていても2つ目以降のヘッダー・メイン領域を除去
@@ -3755,6 +3905,7 @@
                 showToast(`MPが足りません（必要MP: ${mpNeed} / 現在MP: ${unit.mp}）`);
                 return;
             }
+            const beforeSkillHpSnap = captureBattleHpSnapshot();
             let spentMp = mpNeed;
             if (skillIndex === 1 && skill.consumeAllMp) {
                 spentMp = unit.mp;
@@ -3845,6 +3996,10 @@
                 const totalDealt = perHit * hits;
                 primaryEnemy.hp = Math.max(0, primaryEnemy.hp - totalDealt);
                 if (unit.fireEnchanted && primaryEnemy.hp > 0) primaryEnemy.burnTurns = Math.max(primaryEnemy.burnTurns, 4);
+                for (let h = 0; h < hits; h++) {
+                    queueCombatFx(primaryEnemy.uid, -perHit, h * 130);
+                }
+                beforeSkillHpSnap.delete(primaryEnemy.uid);
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 80);
                 pushBattleLog(`🌊 ${unit.creator.name} の「${skill.name}」で${primaryEnemy.name}に${perHit}×${hits}ダメージ（合計${totalDealt}）！`);
@@ -3857,6 +4012,10 @@
                     en.hp = Math.max(0, en.hp - eachTotal);
                     totalDealt += eachTotal;
                     if (unit.fireEnchanted && en.hp > 0) en.burnTurns = Math.max(en.burnTurns, 4);
+                    for (let h = 0; h < hits; h++) {
+                        queueCombatFx(en.uid, -perHit, h * 120);
+                    }
+                    beforeSkillHpSnap.delete(en.uid);
                 });
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 90);
@@ -4132,12 +4291,18 @@
                 let totalDealt = 0;
                 let anyCrit = false;
                 const pierce = skill.type === 'pierce' ? (skill.pierce || 0) : 0;
+                const perHitDmgs = [];
                 for (let h = 0; h < hitCount; h++) {
                     if (primaryEnemy.hp <= 0) break;
                     const res = computeDamage(unit, skill.power, primaryEnemy, pierce);
                     primaryEnemy.hp = Math.max(0, primaryEnemy.hp - res.dmg);
                     totalDealt += res.dmg;
+                    perHitDmgs.push(res.dmg);
                     if (res.isCrit) anyCrit = true;
+                }
+                if (perHitDmgs.length > 1) {
+                    perHitDmgs.forEach((d, hIdx) => queueCombatFx(primaryEnemy.uid, -d, hIdx * 130));
+                    beforeSkillHpSnap.delete(primaryEnemy.uid);
                 }
                 if (unit.fireEnchanted && primaryEnemy.hp > 0) {
                     primaryEnemy.burnTurns = Math.max(primaryEnemy.burnTurns, 4);
@@ -4178,6 +4343,7 @@
             }
 
             checkReactivePassives();
+            diffAndQueueBattleFx(beforeSkillHpSnap, 0);
             normalizeFrontlineIfNeeded();
 
             if (getAliveEnemies().length === 0) {
@@ -4204,6 +4370,7 @@
             renderBattleArena();
 
             setTimeout(() => {
+                const beforeEndPhaseSnap = captureBattleHpSnapshot();
                 battleState.party.forEach((u, idx) => {
                     if (u.hp <= 0) return;
                     if (idx >= 2) {
@@ -4358,10 +4525,8 @@
                 });
 
                 checkReactivePassives();
-                if (getAliveEnemies().length === 0) {
-                    handleStageVictory();
-                    return;
-                }
+                diffAndQueueBattleFx(beforeEndPhaseSnap, 0);
+                const beforeEnemyAtkSnap = captureBattleHpSnapshot();
 
                 battleState.party.forEach(u => {
                     if (!u || u.hp <= 0 || (u.skillSealedTurns || 0) > 0) return;
@@ -4443,6 +4608,7 @@
                 });
 
                 checkReactivePassives();
+                diffAndQueueBattleFx(beforeEnemyAtkSnap, 180);
                 normalizeFrontlineIfNeeded();
 
                 if (getAliveEnemies().length === 0) {
@@ -4668,8 +4834,8 @@
                 ].filter(Boolean).join('');
 
                 return `
-                    <div class="bg-slate-950/85 border ${dead ? 'border-slate-800 opacity-40' : (isBoss ? 'border-amber-400/60 shadow-lg shadow-amber-500/10' : 'border-rose-500/40')} rounded-2xl p-2 sm:p-2.5 flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0 ${isMultiEnemy ? 'max-w-[50%]' : 'max-w-md'}">
-                        ${generateEnemyIllustration(e.name, isBoss, illusSize)}
+                    <div data-battle-uid="${e.uid}" class="relative bg-slate-950/85 border ${dead ? 'border-slate-800 opacity-40' : (isBoss ? 'border-amber-400/60 shadow-lg shadow-amber-500/10' : 'border-rose-500/40')} rounded-2xl p-2 sm:p-2.5 flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0 ${isMultiEnemy ? 'max-w-[50%]' : 'max-w-md'}">
+                        <div class="battle-unit-illus rounded-2xl shrink-0">${generateEnemyIllustration(e.name, isBoss, illusSize)}</div>
                         <div class="min-w-0 flex-1 text-left">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="text-xs sm:text-sm font-black ${isBoss ? 'text-amber-300' : 'text-white'} truncate">${e.name}</span>
@@ -4710,8 +4876,8 @@
                 ].filter(Boolean).join('');
 
                 return `
-                    <div onclick="${dead ? '' : `openSkillPopup(${idx})`}" class="bg-slate-950/85 border ${dead ? 'border-slate-800 opacity-40' : (u.acted ? 'border-slate-700' : 'border-miku/50 hover:border-miku cursor-pointer active:scale-[0.98]')} rounded-2xl p-2 flex items-center gap-2 transition">
-                        ${generateCreatorIllustration(u.creator, "w-10 h-10 sm:w-11 sm:h-11")}
+                    <div data-battle-uid="${u.uid}" onclick="${dead ? '' : `openSkillPopup(${idx})`}" class="relative bg-slate-950/85 border ${dead ? 'border-slate-800 opacity-40' : (u.acted ? 'border-slate-700' : 'border-miku/50 hover:border-miku cursor-pointer active:scale-[0.98]')} rounded-2xl p-2 flex items-center gap-2 transition">
+                        <div class="battle-unit-illus rounded-2xl shrink-0">${generateCreatorIllustration(u.creator, "w-10 h-10 sm:w-11 sm:h-11")}</div>
                         <div class="min-w-0 flex-grow">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="text-[11px] sm:text-xs font-black text-white truncate">${u.creator.name} ${badges ? `<span class="text-[9px] text-amber-300">${badges}</span>` : ''}</span>
@@ -4738,6 +4904,8 @@
                 renderMemberCard(battleState.party[0], 0) + renderMemberCard(battleState.party[1], 1);
             document.getElementById('battle-back-grid').innerHTML =
                 renderMemberCard(battleState.party[2], 2) + renderMemberCard(battleState.party[3], 3);
+
+            flushPendingBattleFx();
         }
 
         function resetToTop() {
@@ -5123,6 +5291,7 @@
                 showToast(`MPが足りません（必要MP: ${mpNeed} / 現在MP: ${unit.mp}）`);
                 return;
             }
+            const beforeOnlineSkillSnap = captureBattleHpSnapshot();
             let spentMp = mpNeed;
             if (skillIndex === 1 && skill.consumeAllMp) {
                 spentMp = unit.mp;
@@ -5203,15 +5372,25 @@
                 const totalDmg = perHit * hits;
                 target.hp = Math.max(0, target.hp - totalDmg);
                 if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
+                for (let h = 0; h < hits; h++) {
+                    queueCombatFx(target.uid, -perHit, h * 130);
+                }
+                beforeOnlineSkillSnap.delete(target.uid);
                 applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                 playSfx('skill');
                 setTimeout(() => playSfx('hit'), 85);
                 pushOnlineLog(`🌊 ${unit.creator.name} の「${skill.name}」で ${target.creator.name} に${perHit}×${hits}ダメージ（合計${totalDmg}）！`);
             } else if (skill.type === 'aoe_multi_fixed') {
-                const eachTotal = (skill.damagePerHit || 10) * (skill.hits || 3);
+                const perHit = skill.damagePerHit || 10;
+                const hits = skill.hits || 3;
+                const eachTotal = perHit * hits;
                 aliveEnemies.forEach(en => {
                     en.hp = Math.max(0, en.hp - eachTotal);
                     dealt += eachTotal;
+                    for (let h = 0; h < hits; h++) {
+                        queueCombatFx(en.uid, -perHit, h * 120);
+                    }
+                    beforeOnlineSkillSnap.delete(en.uid);
                     applyEndureOrReviveUnit(en, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
                 });
                 playSfx('skill');
@@ -5468,11 +5647,17 @@
             } else if (target) {
                 const hits = skill.type === 'multi' ? (skill.hits || 2) : 1;
                 const effAtk = Math.round((unit.atk + unit.bonusAtk) * (unit.tempAtkMult || 1));
+                const perHitDmgs = [];
                 for (let i = 0; i < hits; i++) {
                     if (target.hp <= 0) break;
                     const dmg = Math.max(1, Math.round((effAtk + skill.power) - Math.max(0, target.def + (target.bonusDef || 0))));
                     target.hp = Math.max(0, target.hp - dmg);
                     dealt += dmg;
+                    perHitDmgs.push(dmg);
+                }
+                if (perHitDmgs.length > 1) {
+                    perHitDmgs.forEach((d, hIdx) => queueCombatFx(target.uid, -d, hIdx * 130));
+                    beforeOnlineSkillSnap.delete(target.uid);
                 }
                 if (unit.fireEnchanted && target.hp > 0) target.burnTurns = 4;
                 applyEndureOrReviveUnit(target, pushOnlineLog, onlineState.enemyParty, onlineState.myParty);
@@ -5505,6 +5690,7 @@
                 type: 'remote_turn_action',
                 action: { partyIndex, skillIndex }
             });
+            diffAndQueueBattleFx(beforeOnlineSkillSnap, 0);
 
             if (onlineState.enemyParty.every(e => e.hp <= 0)) {
                 finishOnlineMatch(true);
@@ -5517,6 +5703,7 @@
 
             const activeFront = onlineState.myParty.slice(0, 2).filter(u => u && u.hp > 0);
             if (activeFront.length > 0 && activeFront.every(u => u.acted)) {
+                const beforeOnlineEndSnap = captureBattleHpSnapshot();
                 onlineState.myParty.forEach((u, idx) => {
                     if (!u || u.hp <= 0) return;
                     if ((u.skillSealedTurns || 0) <= 0 && u.passive && u.passive.type === 'villain_hp_swap' && !u.pinchHealedUsed && u.hp <= u.maxHp * 0.5) {
@@ -5632,6 +5819,7 @@
                         pushOnlineLog(`💧 ${en.meltDotLabel || 'メルト'}で相手 ${en.creator.name} に${md}ダメージ！`);
                     }
                 });
+                diffAndQueueBattleFx(beforeOnlineEndSnap, 180);
                 if (onlineState.enemyParty.every(e => e.hp <= 0)) {
                     finishOnlineMatch(true);
                     return;
@@ -5658,6 +5846,7 @@
             const myTarget = onlineState.myParty.slice(0, 2).find(u => u && u.hp > 0) || onlineState.myParty.find(u => u && u.hp > 0);
             if (!oppUnit || !myTarget) return;
 
+            const beforeRemoteSnap = captureBattleHpSnapshot();
             const sk = oppUnit.skills[action.skillIndex] || oppUnit.skills[0];
             const dmg = Math.max(1, Math.round((oppUnit.atk + (sk ? (sk.power || sk.fixedDamage || 35) : 35)) - (myTarget.def + myTarget.bonusDef)));
             myTarget.hp = Math.max(0, myTarget.hp - dmg);
@@ -5666,6 +5855,7 @@
             if (myTarget.hp <= 0) {
                 applyEndureOrReviveUnit(myTarget, pushOnlineLog, onlineState.myParty, onlineState.enemyParty);
             }
+            diffAndQueueBattleFx(beforeRemoteSnap, 0);
 
             if (onlineState.myParty.every(u => !u || u.hp <= 0)) {
                 finishOnlineMatch(false);
@@ -5718,6 +5908,7 @@
             const aliveMe = onlineState.myParty.filter(u => u && u.hp > 0);
             if (aliveOpp.length === 0 || aliveMe.length === 0) return;
 
+            const beforeOppTurnSnap = captureBattleHpSnapshot();
             aliveOpp.slice(0, 2).forEach(opp => {
                 if (opp.stunTurns > 0) {
                     pushOnlineLog(`🌀 相手の ${opp.creator.name} は行動不能！`);
@@ -5787,6 +5978,7 @@
                     }
                 }
             });
+            diffAndQueueBattleFx(beforeOppTurnSnap, 0);
 
             if (onlineState.enemyParty.every(e => !e || e.hp <= 0)) {
                 finishOnlineMatch(true);
@@ -5898,8 +6090,8 @@
                 const pct = Math.max(0, Math.round((u.hp / u.maxHp) * 100));
                 const dead = u.hp <= 0;
                 return `
-                    <div class="bg-slate-950/80 border ${dead ? 'border-slate-800 opacity-40' : 'border-rose-500/40'} rounded-2xl p-2 flex items-center gap-2.5">
-                        ${generateCreatorIllustration(u.creator, "w-10 h-10")}
+                    <div data-battle-uid="${u.uid}" class="relative bg-slate-950/80 border ${dead ? 'border-slate-800 opacity-40' : 'border-rose-500/40'} rounded-2xl p-2 flex items-center gap-2.5">
+                        <div class="battle-unit-illus rounded-2xl shrink-0">${generateCreatorIllustration(u.creator, "w-10 h-10")}</div>
                         <div class="min-w-0 flex-grow">
                             <div class="flex justify-between text-xs font-black">
                                 <span class="text-white truncate">${u.creator.name}</span>
@@ -5936,8 +6128,8 @@
                 ].filter(Boolean).join(' ');
 
                 return `
-                    <div onclick="${dead ? '' : `openOnlineSkillPopup(${idx})`}" class="bg-slate-950/80 border ${dead ? 'border-slate-800 opacity-40' : (u.acted || !onlineState.isMyTurn ? 'border-slate-700' : 'border-miku/50 hover:border-miku cursor-pointer')} rounded-2xl p-2.5 flex items-center gap-3 transition">
-                        ${generateCreatorIllustration(u.creator, "w-12 h-12")}
+                    <div data-battle-uid="${u.uid}" onclick="${dead ? '' : `openOnlineSkillPopup(${idx})`}" class="relative bg-slate-950/80 border ${dead ? 'border-slate-800 opacity-40' : (u.acted || !onlineState.isMyTurn ? 'border-slate-700' : 'border-miku/50 hover:border-miku cursor-pointer')} rounded-2xl p-2.5 flex items-center gap-3 transition">
+                        <div class="battle-unit-illus rounded-2xl shrink-0">${generateCreatorIllustration(u.creator, "w-12 h-12")}</div>
                         <div class="min-w-0 flex-grow">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="text-xs sm:text-sm font-black text-white truncate">${u.creator.name} ${badges ? `<span class="text-[10px] text-amber-300">${badges}</span>` : ''}</span>
@@ -5968,6 +6160,8 @@
 
             document.getElementById('online-battle-log-box').innerHTML =
                 onlineState.logs.map(l => `<p class="leading-snug border-b border-slate-900 pb-0.5">${l}</p>`).join('');
+
+            flushPendingBattleFx();
         }
     </script>
 </body>

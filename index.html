@@ -4025,7 +4025,7 @@
                         </div>
 
                         <!-- バトル性能ステータス -->
-                        <div class="mb-4 bg-slate-950/75 border border-slate-800 rounded-2xl p-3 space-y-1.5">
+                        <div class="mb-4 bg-slate-950/75 border border-slate-800 rounded-2xl p-3 space-y-2">
                             <div class="grid grid-cols-5 gap-1 text-[10px] font-black text-center">
                                 <span class="px-1.5 py-1 rounded bg-emerald-500/15 text-emerald-300">HP ${spec.maxHp}</span>
                                 <span class="px-1.5 py-1 rounded bg-sky-500/15 text-sky-300">MP ${spec.maxMp}</span>
@@ -4033,12 +4033,31 @@
                                 <span class="px-1.5 py-1 rounded bg-amber-500/15 text-amber-300">DEF ${spec.def}</span>
                                 <span class="px-1.5 py-1 rounded bg-purple-500/15 text-purple-300">EVA ${spec.spd}%</span>
                             </div>
-                            <p class="text-[11px] text-amber-300 font-bold">
-                                <i class="fa-solid fa-star mr-1"></i>${isEn ? 'Passive' : '固有'}【${escapeHtml(spec.passive.name)}】: <span class="text-slate-300 font-normal">${escapeHtml(translateSkillOrPassiveText(spec.passive.desc))}</span>
-                            </p>
-                            <p class="text-[11px] text-miku font-bold">
-                                <i class="fa-solid fa-bolt mr-1"></i>${isEn ? 'Skills' : '技'}: <span class="text-slate-300 font-normal">${escapeHtml(spec.skills[0].name)} / ${escapeHtml(spec.skills[1].name)} (MP${spec.skills[1].mpCost})</span>
-                            </p>
+                            <div class="bg-amber-500/10 border border-amber-400/25 rounded-xl p-2">
+                                <p class="text-[11px] text-amber-300 font-black">
+                                    <i class="fa-solid fa-star mr-1"></i>${isEn ? 'Passive' : '固有スキル'}【${escapeHtml(spec.passive.name)}】
+                                </p>
+                                <p class="text-[10px] text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(translateSkillOrPassiveText(spec.passive.desc))}</p>
+                            </div>
+                            <div class="space-y-1.5">
+                                <p class="text-[10px] font-black text-miku flex items-center gap-1">
+                                    <i class="fa-solid fa-bolt"></i> ${isEn ? 'Battle Skills' : '所持技一覧'}
+                                </p>
+                                ${spec.skills.map((sk, sIdx) => {
+                                    const costText = sk.consumeAllMp
+                                        ? (isEn ? 'All MP' : '全MP消費')
+                                        : (sk.mpCost === 0 ? (isEn ? 'MP 0' : '消費MP 0') : (isEn ? `MP ${sk.mpCost}` : `消費MP ${sk.mpCost}`));
+                                    return `
+                                        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-2.5 py-1.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="text-[11px] font-black text-white">${sIdx + 1}. ${escapeHtml(sk.name)}</span>
+                                                <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 shrink-0">${costText}</span>
+                                            </div>
+                                            <p class="text-[10px] text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(translateSkillOrPassiveText(sk.desc))}</p>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
                         </div>
 
                         <div class="mb-5">

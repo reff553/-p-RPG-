@@ -5340,13 +5340,21 @@
                     break;
                 }
                 case 'rewind_front_hp': {
+                    let rewoundAny = false;
                     battleState.party.slice(0, 2).forEach(u => {
-                        if (u.hp > 0 && u.prevTurnHp > 0) {
-                            u.hp = Math.min(u.maxHp, u.prevTurnHp);
+                        if (u.hp > 0) {
+                            const targetHp = (typeof u.prevTurnHp === 'number' && u.prevTurnHp > 0) ? u.prevTurnHp : u.maxHp;
+                            const clampedHp = Math.min(u.maxHp, Math.max(1, targetHp));
+                            if (clampedHp !== u.hp) {
+                                u.hp = clampedHp;
+                                rewoundAny = true;
+                            }
                         }
                     });
                     playSfx('heal');
-                    addBattleLog(`→ 前衛味方の体力を1ターン前の状態に戻した！`);
+                    addBattleLog(rewoundAny
+                        ? `→ 前衛味方全員の体力を1ターン前の状態に戻した！`
+                        : `→ 前衛味方全員の体力を1ターン前の状態に戻した（変化なし）！`);
                     break;
                 }
                 case 'memory_rain_copy': {
@@ -5486,6 +5494,13 @@
         function executeEnemyTurn() {
             if (!battleState || battleState.finished) return;
             const hpSnapBefore = captureBattleHpSnapshot();
+
+            // 敵の攻撃開始前の前衛・味方HPを1ターン前の体力として記録（「マトリョシカ」「匙ノ咒」で直前の被弾前HPに戻せるようにする）
+            battleState.party.forEach(u => {
+                if (u.hp > 0) {
+                    u.prevTurnHp = u.hp;
+                }
+            });
 
             battleState.enemies.forEach(enemy => {
                 if (enemy.hp <= 0) return;
@@ -5717,7 +5732,10 @@
                     }
                 }
 
-                u.prevTurnHp = u.hp;
+                // 後衛から新規交代したユニット等のために prevTurnHp が未設定の場合のみ現在HPを保持
+                if (typeof u.prevTurnHp !== 'number' || u.prevTurnHp <= 0) {
+                    u.prevTurnHp = u.hp;
+                }
                 u.actedThisTurn = false;
             });
 
@@ -5798,6 +5816,7 @@
                     name: creator.name,
                     level: spec.level,
                     hp: spec.maxHp,
+                    prevTurnHp: spec.maxHp,
                     maxHp: spec.maxHp,
                     mp: spec.maxMp,
                     maxMp: spec.maxMp,
@@ -6136,7 +6155,16 @@
             const target = enemyFront[0] || onlineState.enemyParty.find(e => e.hp > 0);
             let logText = `【${unit.name}】の「${skill.name}」！`;
 
-            if (skill.type.includes('heal') || skill.type === 'self_heal') {
+            if (skill.type === 'rewind_front_hp') {
+                onlineState.myParty.slice(0, 2).forEach(u => {
+                    if (u.hp > 0) {
+                        const targetHp = (typeof u.prevTurnHp === 'number' && u.prevTurnHp > 0) ? u.prevTurnHp : u.maxHp;
+                        u.hp = Math.min(u.maxHp, Math.max(1, targetHp));
+                    }
+                });
+                playSfx('heal');
+                logText += ` 前衛味方全員の体力を1ターン前の状態に戻した！`;
+            } else if (skill.type.includes('heal') || skill.type === 'self_heal') {
                 const healAmt = skill.heal || Math.round(unit.maxHp * (skill.healRatio || 0.25));
                 unit.hp = Math.min(unit.maxHp, unit.hp + healAmt);
                 playSfx('heal');
@@ -6228,6 +6256,9 @@
         function executeOnlineBotTurn() {
             if (!onlineState) return;
             const hpSnapBefore = captureBattleHpSnapshot();
+            onlineState.myParty.forEach(u => {
+                if (u.hp > 0) u.prevTurnHp = u.hp;
+            });
             const activeEnemies = onlineState.enemyParty.slice(0, 2).filter(e => e.hp > 0);
             const activeAllies = onlineState.myParty.slice(0, 2).filter(u => u.hp > 0);
             if (activeEnemies.length === 0 || activeAllies.length === 0) return;
